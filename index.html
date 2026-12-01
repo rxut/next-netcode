@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Netcode NW IG+ vs Current NW IG+</title>
+<meta name="description" content="What the Next Netcode NW IG+ build changes and fixes compared with the current build on Normal Weapons servers.">
+<meta property="og:title" content="Next Netcode NW IG+ vs Current NW IG+">
+<meta property="og:description" content="What the Next Netcode NW IG+ build changes and fixes compared with the current build on Normal Weapons servers.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxut.github.io/next-netcode/">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23edc54a'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d0c;color:#f0eee8;font-family:Geist,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:#8e8d87;text-underline-offset:3px}a:hover{color:#fff}
+.w{max-width:1040px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,32px) clamp(72px,10vw,120px);display:flex;flex-direction:column;gap:88px}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+h1{margin:0;font-weight:600;font-size:clamp(2.5rem,5.6vw,4.25rem);line-height:1.02;letter-spacing:-0.035em;text-wrap:balance}
+.y{color:#edc54a}.g{color:#8e8d87}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.who .k{flex:none;width:200px}
+.who .v{flex:1 1 280px;font-size:1.2rem;line-height:1.5;text-wrap:pretty}
+.who .v small{display:block;font:500 13px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;letter-spacing:.02em}
+.lbl{display:flex;align-items:center;gap:8px;font:500 12px/1.5 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em}
+.lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.lbl.big{font-size:13px;gap:9px}.lbl.big::before{width:9px;height:9px}
+.cur{color:#f0eee8}.new{color:#edc54a}
+.note{margin:0;font-size:15px;line-height:24px;color:#8e8d87}
+.card{display:flex;flex-direction:column;gap:1px;background:#2a2a28;border:1px solid #2a2a28;border-radius:16px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:1px;background:#2a2a28}
+.cell{display:flex;flex-direction:column;gap:22px;padding:clamp(20px,5vw,28px);background:#131312;min-width:0}
+.cell.t{gap:14px}
+h2{margin:0;font-weight:600;font-size:20px;line-height:28px;letter-spacing:-0.01em}
+h2.sec{font:500 13px/20px "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em;color:#8e8d87}
+p{margin:0;font-size:16px;line-height:26px;text-wrap:pretty;color:#cfcdc6}
+ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px}
+li{font-size:16px;line-height:26px;color:#cfcdc6;text-wrap:pretty}
+ul.num{padding:0;list-style:none}
+ul.num li{display:flex;gap:10px}
+ul.num li span{font:13px/26px "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;flex:none;width:22px}
+section.pt{display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px}
+.pt-h{display:flex;align-items:flex-start;gap:16px}
+.pt-h .n{font:13px/clamp(27px,6.8vw,34px) "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;flex:none}
+.pt-h div{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;letter-spacing:-0.02em;text-wrap:balance}
+.tag{white-space:nowrap;font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:1px 10px;border-radius:999px;border:1px solid #2a2a28;color:#8e8d87}
+.tag.srv{border-color:#f0eee8;color:#f0eee8}
+.why{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:22px clamp(20px,5vw,28px);background:#131312}
+.pill{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:999px;background:#edc54a;color:#0d0d0c;flex:none}
+.why p{color:#f0eee8;flex:1 1 300px}
+.cap{font-size:13px;line-height:19px;color:#8e8d87}
+/* track animations */
+.trk{position:relative;height:48px;margin:0 16px}
+.trk .ln{position:absolute;left:0;right:0;top:50%;height:1px;background:#2a2a28}
+.trk .mk{position:absolute;top:50%;width:1px;height:20px;margin-top:-10px;background:#f0eee8}
+.ring{position:absolute;top:50%;left:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid #8e8d87}
+.dot{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#f0eee8}
+.dot.new{background:#edc54a}
+.st{position:relative;height:20px;font-size:13px;line-height:20px;font-weight:500}
+.st div{position:absolute;left:0;top:0;white-space:nowrap}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;line-height:19px;color:#8e8d87}
+.leg div{display:flex;align-items:center;gap:8px}
+.leg i{flex:none;border-radius:50%}
+.leg .r{width:12px;height:12px;border:1.5px solid #8e8d87}
+.leg .d{width:10px;height:10px;background:#f0eee8}.leg .d.new{background:#edc54a}
+.leg .m{width:1px;height:12px;margin:0 5px;background:#f0eee8;border-radius:0}
+@keyframes ig-even{0%{left:0%}50%{left:100%}100%{left:0%}}
+@keyframes ig-burst{0%{left:0%}7%{left:14%}16%{left:14%}16.01%{left:32%}25%{left:50%}35%{left:50%}35.01%{left:70%}50%{left:100%}57%{left:86%}66%{left:86%}66.01%{left:68%}75%{left:50%}85%{left:50%}85.01%{left:30%}100%{left:0%}}
+@keyframes ig-true{0%{left:8%;opacity:0}4%{left:8%;opacity:1}18%{left:8%}39.7%{left:60%}92%{left:60%;opacity:1}100%{left:60%;opacity:0}}
+@keyframes ig-guess{0%{left:8%;opacity:0}4%{left:8%;opacity:1}18%{left:8%}48%{left:80%}52%{left:80%}60%{left:60%}92%{left:60%;opacity:1}100%{left:60%;opacity:0}}
+@keyframes ig-drawn{0%{left:8%;opacity:0}4%{left:8%;opacity:1}21%{left:8%}36%{left:44%}46%{left:44%}52.7%{left:60%}92%{left:60%;opacity:1}100%{left:60%;opacity:0}}
+@keyframes ig-s-move{0%{visibility:visible}7%{visibility:hidden}21%{visibility:visible}25%{visibility:hidden}40%{visibility:visible}57%{visibility:hidden}71%{visibility:visible}75%{visibility:hidden}90%{visibility:visible}100%{visibility:visible}}
+@keyframes ig-s-stall{0%{visibility:hidden}7%{visibility:visible}16%{visibility:hidden}25%{visibility:visible}35%{visibility:hidden}57%{visibility:visible}66%{visibility:hidden}75%{visibility:visible}85%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-s-jump{0%{visibility:hidden}16%{visibility:visible}21%{visibility:hidden}35%{visibility:visible}40%{visibility:hidden}66%{visibility:visible}71%{visibility:hidden}85%{visibility:visible}90%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-g1{0%{visibility:visible}40%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-g2{0%{visibility:hidden}40%{visibility:visible}52%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-g3{0%{visibility:hidden}52%{visibility:visible}100%{visibility:visible}}
+@keyframes ig-d1{0%{visibility:visible}36%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-d2{0%{visibility:hidden}36%{visibility:visible}46%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-d3{0%{visibility:hidden}46%{visibility:visible}100%{visibility:visible}}
+/* projectile: the server has it at 35% from the start; Current draws it there, Next draws it from the gun */
+@keyframes ig-pop{0%{left:35%;opacity:0}4%{left:35%;opacity:0}4.01%{left:35%;opacity:1}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
+@keyframes ig-glide{0%{left:0%;opacity:0}4%{left:0%;opacity:0}4.01%{left:0%;opacity:1}20%{left:48.7%}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
+@media (prefers-reduced-motion: reduce){.a{animation:none !important}}
+/* checklists and chips */
+.chk{display:flex;flex-direction:column}
+.chk div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;font-size:14px;line-height:20px;border-bottom:1px solid #2a2a28}
+.chk div:last-child{border-bottom:0}
+.chk span{color:#cfcdc6}
+.chk b{display:flex;align-items:center;gap:6px;font:400 13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;flex:none}
+.chk svg{width:14px;height:14px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip{padding:5px 10px;border:1px solid #2a2a28;border-radius:8px;font-size:14px;line-height:20px;color:#cfcdc6}
+.chip.end{border-color:#f0eee8;color:#f0eee8}.chip.end.new{border-color:#edc54a;color:#edc54a}
+.chips svg{width:14px;height:14px;flex:none;fill:none;stroke:#8e8d87;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+video{width:100%;display:block;border:1px solid #2a2a28;border-radius:10px;background:#000}
+/* table */
+.tbl{overflow-x:auto;background:#131312;border:1px solid #2a2a28;border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:16px 20px;font-size:16px;line-height:1.45;vertical-align:top;border-bottom:1px solid #2a2a28;text-align:left}
+thead th{padding:14px 20px;font-weight:500}
+tbody th{font-weight:400;color:#8e8d87}
+tr:last-child th,tr:last-child td{border-bottom:0}
+@media (max-width:640px){
+table{min-width:0;display:block}thead{display:none}tbody{display:block}
+tr{display:block;padding:18px 20px;border-bottom:1px solid #2a2a28}tr:last-child{border-bottom:0}
+tbody th,td{display:block;padding:0;border:0}
+td::before{content:attr(data-l);display:block;margin-top:12px;font:500 11px/1.7 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em;color:#f0eee8}
+td:last-child::before{color:#edc54a}
+}
+.fix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:1px;background:#2a2a28}
+.fix .cell{gap:12px}
+.fix h4{margin:0;font-weight:600;font-size:18px;line-height:26px;letter-spacing:-0.01em}
+.fix li{font-size:15px;line-height:24px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(20px,5vw,28px);background:#131312}
+.atxt{display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){.arow{grid-template-columns:minmax(0,1fr);gap:16px}}
+.avid{display:flex;flex-direction:column;gap:16px}
+code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;background:#1c1c1b;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="w">
+
+<div style="display:flex;flex-direction:column;gap:48px">
+<header style="display:flex;flex-direction:column;gap:28px">
+<h1><span class="y">Next Netcode NW IG+</span> <span class="g">vs</span> Current NW IG+</h1>
+<div style="display:flex;flex-direction:column;gap:14px;max-width:54rem">
+<div class="who"><div class="k"><div class="lbl big cur">Current NW IG+</div></div><div class="v">The IG+ build from October.<small>InstaGibPlus_next-netcode-f93fb83e</small></div></div>
+<div class="who"><div class="k"><div class="lbl big new">Next Netcode NW IG+</div></div><div class="v">The newest build has 25 new features and about 190 bug fixes and improvements in 290 commits. Tested it in 24 builds on the TDM, iCTF, saCTF, CTF NW and FFA servers.</div></div>
+</div>
+</header>
+
+<section class="card"><div class="grid">
+<div class="cell t">
+<h2>How to read this page</h2>
+<p>Most changes are always on. A section with a <span class="tag srv">Server setting</span> tag only applies when the server turns that setting on.</p>
+<ul>
+<li>Ping compensation has to be on for the hit and projectile fixes. It is on for new servers.</li>
+<li>The changes for the translocator need Deterministic Translocator on the server.</li>
+<li>Next InstaGib has <a href="https://rxut.github.io/next-instagib/">its own page</a>.</li>
+</ul>
+</div>
+<div class="cell t">
+<h2>The biggest changes</h2>
+<ul class="num">
+<li><span>01</span><a href="#p1">Players with an unstable ping run evenly.</a></li>
+<li><span>02</span><a href="#p2">A dodge ends where it really ended.</a></li>
+<li><span>03</span><a href="#p3">Shots at players on moving lifts count as your screen shows them.</a></li>
+<li><span>04</span><a href="#p4">Projectiles from a high ping player leave the gun.</a></li>
+<li><span>05</span><a href="#p5">A telefrag counts when your screen shows you landing on them.</a></li>
+<li><span>06</span><a href="#p6">Player models no longer fold, freeze or land flat.</a></li>
+<li><span>07</span><a href="#p7">Weapons fire at the same rate at every frame rate.</a></li>
+<li><span>08</span><a href="#p8">The player who clicked first wins the trade.</a></li>
+<li><span>09</span><a href="#p9">Crosshair Factory 2.0 keeps 16 crosshairs with shapes.</a></li>
+</ul>
+</div>
+</div></section>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<h2 class="sec">Side by side</h2>
+<div class="tbl"><table>
+<thead><tr><th style="width:30%"></th><th style="width:33%"><div class="lbl cur">Current NW IG+</div></th><th><div class="lbl new">Next Netcode NW IG+</div></th></tr></thead>
+<tbody>
+<tr><th scope="row">A player with an unstable ping</th><td data-l="Current NW IG+">Skips and teleports</td><td data-l="Next Netcode NW IG+">Runs evenly with Adaptive Buffering</td></tr>
+<tr><th scope="row">A lagging player dodges</th><td data-l="Current NW IG+">The dodge can go too far and snap back</td><td data-l="Next Netcode NW IG+">Ends where it ended with Tick Interpolation</td></tr>
+<tr><th scope="row">A player on a moving lift</th><td data-l="Current NW IG+">Tested a little too low or too high</td><td data-l="Next Netcode NW IG+">Tested where your screen shows them</td></tr>
+<tr><th scope="row">A rocket from a high ping player</th><td data-l="Current NW IG+">Appears in front of the gun</td><td data-l="Next Netcode NW IG+">Leaves the gun and catches up</td></tr>
+<tr><th scope="row">A telefrag on a running flag carrier</th><td data-l="Current NW IG+">Takes several tries</td><td data-l="Next Netcode NW IG+">Counts when your screen shows it</td></tr>
+<tr><th scope="row">Strafe changes and forward flips</th><td data-l="Current NW IG+">Legs fold and flips land flat</td><td data-l="Next Netcode NW IG+">New in-between frames and flips finish</td></tr>
+<tr><th scope="row">Fire rate at a low frame rate</th><td data-l="Current NW IG+">Can be slower</td><td data-l="Next Netcode NW IG+">The same at every frame rate</td></tr>
+<tr><th scope="row">Crosshairs in the Crosshair Factory</th><td data-l="Current NW IG+">One crosshair with 10 layers</td><td data-l="Next Netcode NW IG+">16 crosshairs with 32 layers and shapes</td></tr>
+<tr><th scope="row">Two shots in the same server tick</th><td data-l="Current NW IG+">Run in the order the packets arrive</td><td data-l="Next Netcode NW IG+">Run in the order the players fired</td></tr>
+</tbody></table></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:64px">
+<h2 class="sec">What you have seen so far and what changes</h2>
+
+<section id="p1" class="pt">
+<div class="pt-h"><div class="n">01</div><div><h3>Players with an unstable ping jitter, skip and teleport</h3><span class="tag srv">Server setting: Adaptive Buffering</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot stands still and then jumps to catch up with the ring"><div class="ln"></div><div class="ring a" style="animation:ig-even 8s linear infinite"></div><div class="dot a" style="animation:ig-burst 8s linear infinite"></div></div>
+<div class="st"><div class="a" style="animation:ig-s-move 8s step-end infinite">Packets on time. The player moves.</div><div class="a" style="visibility:hidden;animation:ig-s-stall 8s step-end infinite">Packets late. The player stands still.</div><div class="a" style="visibility:hidden;animation:ig-s-jump 8s step-end infinite">Packets arrive at once. A jump.</div></div>
+<div class="leg"><div><i class="r"></i>On their own screen</div><div><i class="d"></i>On your screen</div></div>
+</div>
+<p>The server runs each move the moment its packet arrives. With an unstable ping the packets come late and all at once. That player stands still and then covers the missed time in one tick.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot follows the ring at an even pace, a little behind"><div class="ln"></div><div class="ring a" style="animation:ig-even 8s linear infinite"></div><div class="dot new a" style="animation:ig-even 8s linear .25s infinite"></div></div>
+<div class="st"><div>Moves play evenly, a little later.</div></div>
+<div class="leg"><div><i class="r"></i>On their own screen</div><div><i class="d new"></i>On your screen</div></div>
+</div>
+<p>Adaptive Buffering queues the moves of that player and plays them at the pace the player made them. Only that player gets extra delay, up to 100 ms. It shows in their scoreboard ping. A move later than that still shows as a jump. A player with a stable ping is not queued.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>That player runs evenly on your screen and you can aim at them. With stable pings nothing changes.</p></div>
+</div>
+<div class="cap">The animation is a drawing of the mechanism, made without game footage. The video below section 02 shows it in the game.</div>
+</section>
+
+<section id="p2" class="pt">
+<div class="pt-h"><div class="n">02</div><div><h3>A dodge goes further on your screen than it really did</h3><span class="tag srv">Server setting: Tick Interpolation</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot runs past the end of the dodge and is then pulled back"><div class="ln"></div><div class="mk" style="left:60%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot a" style="animation:ig-guess 7s linear infinite"></div></div>
+<div class="st"><div class="a" style="animation:ig-g1 7s step-end infinite">The player dodges.</div><div class="a" style="visibility:hidden;animation:ig-g2 7s step-end infinite">Update late. The guess runs on.</div><div class="a" style="visibility:hidden;animation:ig-g3 7s step-end infinite">Update arrives. A pull back.</div></div>
+<div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d"></i>Where your game draws them</div><div><i class="m"></i>End of the dodge</div></div>
+</div>
+<p>Your game moves every other player forward at their last speed until the next update arrives. That is a guess. When a player with an unstable ping dodges, the update can come late and the guess carries the dodge on. Then your game pulls the player back.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot follows the ring a little behind, stops briefly and ends where the dodge ended"><div class="ln"></div><div class="mk" style="left:60%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot new a" style="animation:ig-drawn 7s linear infinite"></div></div>
+<div class="st"><div class="a" style="animation:ig-d1 7s step-end infinite">The player dodges.</div><div class="a" style="visibility:hidden;animation:ig-d2 7s step-end infinite">Update late. A short stop.</div><div class="a" style="visibility:hidden;animation:ig-d3 7s step-end infinite">Update arrives. No pull back.</div></div>
+<div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d new"></i>Where your game draws them</div><div><i class="m"></i>End of the dodge</div></div>
+</div>
+<p>Tick Interpolation draws every other player between two real server updates, a little in the past. When an update is late your game carries the player on for two server ticks at most. Then they stand still. If your own connection lags for a moment, you see the other players where they are again as soon as updates arrive. Body, animation and crouch come from the same moment. A player on a moving lift is drawn standing on it. Your shot tells the server which moment you saw, and the server tests the players, shock balls and discs there.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>You see where a player really ran. A late update now shows as a short stop.</p></div>
+</div>
+<div class="card"><div class="cell" style="gap:14px">
+<h2>Both settings in the game</h2>
+<p>The player you watch has a bad connection. Left: both settings off. Right: both on. The yellow dots show where your screen drew the player in each frame.</p>
+<video src="clips/ti-ab.mp4" controls muted playsinline preload="metadata"></video>
+</div></div>
+</section>
+
+<section id="p3" class="pt">
+<div class="pt-h"><div class="n">03</div><div><h3>You hit a player on a lift and it does not count</h3><span class="tag">Always on</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div class="chk">
+<div><span>Rider tested at their real height</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div>
+<div><span>Moving lifts and doors where your screen had them</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div>
+<div><span>Shot from a moving lift leaves from your spot</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div>
+<div><span>A hit on a rider lets the lift go on</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div>
+</div>
+<p>The server tested a player on a moving lift a little too low while it went up and too high while it went down. That threw off headshots. The server tested lifts and doors a ping ahead of your screen. So a platform could block a shot that was clear on your screen. A hit on a rider as the lift landed sent the lift back up.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div class="chk">
+<div><span>Rider tested at their real height</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div>
+<div><span>Moving lifts and doors where your screen had them</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div>
+<div><span>Shot from a moving lift leaves from your spot</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div>
+<div><span>A hit on a rider lets the lift go on</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div>
+</div>
+<p>For your shot the server puts every moving lift and door back where your screen had them. The server tests a rider at their real height. A shot you fire while you ride a moving lift leaves from where your screen has you. That covers the sniper, the shock beam and ball, flak and the translocator disc. Your own flak, bio and ripper blades fly the same path on your screen as on the server. Getting on a lift that is coming down no longer slides you along its edge.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>A headshot on a lift rider counts. A platform blocks your shot only when it blocks it on your screen.</p></div>
+</div>
+</section>
+
+<section id="p4" class="pt">
+<div class="pt-h"><div class="n">04</div><div><h3>A flak chunk hits you before you see it</h3><span class="tag">Always on</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot appears out in front of the gun and flies on with the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="animation:ig-pop 6s linear infinite"></div><div class="dot a" style="animation:ig-pop 6s linear infinite"></div></div>
+<div class="st"><div>It appears out in front of the gun.</div></div>
+<div class="leg"><div><i class="r"></i>Where the server has it</div><div><i class="d"></i>Where your game draws it</div><div><i class="m"></i>The gun</div></div>
+</div>
+<p>The server flies a new projectile ahead by the ping of the shooter before it sends it to you. At 200 ping a rocket appeared about 100 units in front of the gun and a flak chunk about 260. A chunk could hit you before you ever saw it.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot leaves the gun, moves faster and joins the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="animation:ig-pop 6s linear infinite"></div><div class="dot new a" style="animation:ig-glide 6s linear infinite"></div></div>
+<div class="st"><div>It leaves the gun and catches up.</div></div>
+<div class="leg"><div><i class="r"></i>Where the server has it</div><div><i class="d new"></i>Where your game draws it</div><div><i class="m"></i>The gun</div></div>
+</div>
+<p>Your game draws the projectile at the gun and moves it onto its real spot over about 0.12 seconds. Hits still count where the server has it. This covers rockets, grenades, flak chunks and the slug, both ripper fires and both bio fires. Your own projectiles look the same as before.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>You see every rocket and chunk come out of the gun of a high ping player.</p></div>
+</div>
+<div class="cap">The animation is a drawing of the mechanism, made without game footage.</div>
+</section>
+
+<section id="p5" class="pt">
+<div class="pt-h"><div class="n">05</div><div><h3>You land on the flag carrier and get no telefrag</h3><span class="tag srv">Server setting: Deterministic Translocator</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="cap">The carrier runs in a straight line. You time your translocate right on your screen.</div>
+<div class="chips"><div class="chip">Your screen: you land on them</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server: they ran on</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end">No telefrag</div></div>
+</div>
+<p>A player who runs away is ahead of what your screen shows. At 100 ping that is about 50 units. The server checked where the carrier was at that moment on the server. So you landed behind them. It took several tries to telefrag them.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="cap">The carrier runs in a straight line. You time your translocate right on your screen.</div>
+<div class="chips"><div class="chip">Your screen: you land on them</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server: checks your screen</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end new">Telefrag</div></div>
+</div>
+<p>The server checks the other players where your screen showed them at the landing. It does not telefrag a player who was there only on the server. You land right beside them. You never telefrag a teammate.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>A telefrag timed right on your screen counts on the first try.</p></div>
+<div class="cell t">
+<h2>More translocator changes</h2>
+<ul>
+<li>A disc stops on teammates and enemies where your screen shows them. It no longer flies on and snaps back.</li>
+<li>A throw right after you switch to the translocator is no longer lost. With the button held it throws as soon as the translocator is up.</li>
+<li>A throw and the translocate after it both get through a short burst of packet loss.</li>
+<li>Walking over your own disc picks it up at once.</li>
+<li>The recall, translocate and pickup sounds play the moment you press.</li>
+<li>Your disc bounces off a flag the same way on your screen and on the server.</li>
+<li>A jump as you land followed by a translocate no longer launches you up on the server only.</li>
+<li>A button still held from the respawn no longer throws a disc. You can throw 0.5 seconds after you spawn.</li>
+<li>Other players see your arm go up on a recall and drop again, as in the base game.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section id="p6" class="pt">
+<div class="pt-h"><div class="n">06</div><div><h3>Player models fold, freeze and land flat</h3><span class="tag">Always on</span></div></div>
+<div class="card">
+<div class="cell t">
+<p>In UT some changes from one move to the next fold the legs or pull an arm through the body for a moment. IG+ has new in-between frames for nine of them. Those nine fold less. IG+ also fixes a freeze and the pancake after a forward flip. That includes flips that land on a ramp.</p>
+<p>Every clip plays at a quarter speed. The base game is on the left and IG+ is on the right. Both sides show the same move. The clips show the Male and Female Commando.</p>
+<p>The flip fix is the client setting Flip Animation Fix. It is set to Finish Flip by default.</p>
+<div class="leg"><div><i class="d"></i>Left: base game</div><div><i class="d new"></i>Right: IG+ with the fixes</div></div>
+</div>
+<div class="arow"><div class="atxt"><h2>A model freezes for a moment, then jumps</h2><p>Sometimes the game holds a model still for a split second and then jumps it to the next pose.</p><p>IG+ blends it like any other move.</p></div><video src="clips/frame_freeze.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
+<div class="arow"><div class="atxt"><h2>Legs fold when a player switches strafe direction</h2><p>Switching strafe direction makes the legs cross and go thin for a moment.</p><p>IG+ has new in-between frames for this move, made from each model's own frames. The legs and the chest turn and keep more of their shape. The head and the gun look the same as in the base game.</p></div><video src="clips/StrafeR_to_StrafeL.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
+<div class="arow"><div class="atxt"><h2>Legs fold when a player stops strafing left</h2><p>Stopping a strafe to the left folds the legs the same way. The arm that swings back to the gun also passes through the chest.</p><p>IG+ turns the legs and the arm instead. The gun stays where the game puts it. The arm still shrinks on the Male Soldier.</p></div><video src="clips/StrafeL_to_StillFrRp.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
+<div class="arow"><div class="atxt"><h2>The arm disappears into the chest when a player starts strafing left</h2><p>Starting a strafe to the left from standing pulls that arm through the body. The legs also go thin.</p><p>IG+ moves the arm in front of the chest before it swings behind the body. The legs keep more of their shape. The shoulder still shrinks. It shrinks the most on the Female Soldier.</p></div><video src="clips/StillFrRp_to_StrafeL.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
+<div class="arow"><div class="atxt"><h2>Legs fold when a player lands and strafes left</h2><p>Landing and then strafing left folds the legs and the arm.</p><p>IG+ turns them instead. It also turns the free arm when a player lands and stays standing. Some landings still keep the old blend.</p></div><video src="clips/LandLgFr_to_StrafeL.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
+<div class="arow"><div class="atxt"><h2>Legs fold going from a crouch into a strafe to the right</h2><p>Going from a crouch into a strafe to the right folds the legs and the free arm.</p><p>IG+ turns both instead. The legs can still get thin. The shoulder of the Boss barely changes.</p></div><video src="clips/DuckWlkL_to_StrafeR.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
+<div class="arow"><div class="atxt"><h2>A forward flip lands as a pancake</h2><p>A forward flip often lands before its animation ends. In the base game the model then looks flat for a moment.</p><p>IG+ plays the flip to its end first. The rest of the flip plays up to 1.5 times as fast. Then it blends on into the landing or the next move. The free arm keeps more of its size on most models.</p><p>The female models often land about halfway through the flip. They can skip the landing crouch while the flip finishes.</p></div><div class="avid"><video src="clips/Flip_to_LandLgFr.mp4" autoplay muted loop playsinline controls preload="metadata"></video><video src="clips/Flip_female.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div></div>
+<div class="arow"><div class="atxt"><h2>A forward flip lands early on a ramp</h2><p>A forward flip can land while the model is still upside down. That happens up a ramp, onto a ramp or with a jump right at the landing. The base game then shows a pancake.</p><p>IG+ rolls the model forward into the landing instead. It is upright after 0.18 seconds and stays mostly inside its hitbox. The roll uses new frames for the five stock models and for the IG+ forced skins.</p></div><div class="avid"><video src="clips/Flip_ramp_male.mp4" autoplay muted loop playsinline controls preload="metadata"></video><video src="clips/Flip_ramp_female.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div></div>
+<div class="cell t">
+<h2>Good to know</h2>
+<ul>
+<li>Movement stays the same. These fixes only change how the model is drawn. The landing animation plays a moment later when IG+ finishes a flip.</li>
+<li>The drawn head can be away from the head that the server checks for headshots after a flip. That lasts until the model catches up. It takes longest on the female models.</li>
+<li>IG+ can still add one still frame. You can get it at the end of a step, at the start of a move or at the end of a flip.</li>
+<li>The new frames are made for the five stock models and for the IG+ forced skins. Custom models keep the old blend. The frames don't remove all folding. How much they help depends on the model and the move.</li>
+<li>Switching strafe direction has new frames with every weapon. The other new frames are for the animations of the bigger weapons. The Enforcer and the translocator mostly use other animations and keep the old blend.</li>
+<li>Bots don't get these fixes.</li>
+</ul>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>You see the pose the player is in without folded legs or flat landings.</p></div>
+</div>
+</section>
+
+<section id="p7" class="pt">
+<div class="pt-h"><div class="n">07</div><div><h3>Your weapon fires slower at a low frame rate</h3><span class="tag">Always on</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div class="chk">
+<div><span>Same fire rate at 30 fps and at 240 fps</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div>
+<div><span>Same fire rate with ping compensation on or off</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div>
+<div><span>Rocket launcher at stock speed</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div>
+<div><span>Fires as soon as it is up after a switch</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div>
+</div>
+<p>Each refire could lose up to one frame. So at a low frame rate a weapon fired a little slower. Ping compensation changed the rate too. With it the sniper fired slower and the flak cannon, ripper and bio rifle fired faster. The rocket launcher fired too fast with rocket ping compensation off. After a switch a weapon could wait up to 40 ms after it was up on your screen.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div class="chk">
+<div><span>Same fire rate at 30 fps and at 240 fps</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div>
+<div><span>Same fire rate with ping compensation on or off</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div>
+<div><span>Rocket launcher at stock speed</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div>
+<div><span>Fires as soon as it is up after a switch</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div>
+</div>
+<p>Every weapon fires at its stock rate at any frame rate and with ping compensation on or off. The bio rifle alt charge grows at the same speed at every frame rate. After one lost packet your shots stay in step with the server.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>A weapon fires at the same rate for every player at any frame rate.</p></div>
+</div>
+</section>
+
+<section id="p8" class="pt">
+<div class="pt-h"><div class="n">08</div><div><h3>You both click at almost the same moment</h3><span class="tag srv">Server setting: Fire Time Order</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="cap">One server tick. A clicked first. B has the lower ping and arrived first.</div>
+<div class="chips"><div class="chip">B runs first</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end">B gets the frag</div></div>
+</div>
+<p>The server runs shots in the order their packets arrive. A packet from a player with a lower ping arrives sooner. So that player can click a little later and still get the frag.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="cap">One server tick. A clicked first. B has the lower ping and arrived first.</div>
+<div class="chips"><div class="chip">A runs first</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end new">A gets the frag</div></div>
+</div>
+<p>Fire Time Order runs the shots of one server tick in the order the players fired them. It adds no delay.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>When both packets reach the server in the same tick the player who clicked first wins. That takes similar pings and two clicks a few ms apart. It is a small gain.</p></div>
+</div>
+</section>
+<section id="p9" class="pt">
+<div class="pt-h"><div class="n">09</div><div><h3>Crosshair Factory 2.0</h3><span class="tag">Client setting</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div class="chk"><div><span>Crosshairs you can keep</span><b>1</b></div><div><span>Layers in one crosshair</span><b>10</b></div><div><span>Shapes</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div><div><span>Switch crosshair with a key</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div><div><span>Alpha on a Translucent layer</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div></div>
+<p>The Crosshair Factory kept one crosshair with up to 10 layers. Each layer was a texture or a rectangle. Alpha did nothing and only Modulated looked see-through.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div class="chk"><div><span>Crosshairs you can keep</span><b>16</b></div><div><span>Layers in one crosshair</span><b>32</b></div><div><span>Shapes</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div><div><span>Switch crosshair with a key</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div><div><span>Alpha on a Translucent layer</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div></div>
+<p>The Crosshair Factory keeps up to 16 crosshairs with up to 32 layers each. A layer can be a circle, square, diamond or a triangle pointing up or down. Thickness sets the width of the outline in pixels and 0 fills the shape. Width and Height set the size. Two different values give an ellipse or a rectangle. Alpha now makes a Translucent layer see-through.</p>
+</div>
+</div>
+<div class="cell t">
+<h2>Presets and keys</h2>
+<p>Click a preset in the list on the right to use it. + makes a new one and - deletes the picked one. A * after a name means it has changes you have not saved. Save stores them. The crosshair you had before is your first preset.</p>
+<img src="crosshair-factory.png" width="1204" height="978" alt="The Crosshair Factory window with eleven crosshair presets in the list on the right" style="width:100%;height:auto;display:block;border:1px solid #2a2a28;border-radius:10px;margin:8px 0">
+<p>Give each crosshair its own key with the console command CrosshairPreset:</p>
+<p><code>set input F5 CrosshairPreset 1</code><br><code>set input F6 CrosshairPreset 2</code><br><code>set input F7 CrosshairPreset 3</code></p>
+<p>Or step through them with one key: <code>set input F8 CrosshairPreset next</code></p>
+</div>
+<div class="cell t">
+<h2>Also fixed</h2>
+<ul>
+<li>The Style list saves the style you pick. Before, each entry saved the style after it.</li>
+<li>The Red, Green, Blue and Alpha boxes stop at 255. Before, typing a long number left the box stuck.</li>
+<li>Typing into a box works after you click its label.</li>
+<li>A change stays with its preset when you click another preset and come back.</li>
+</ul>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>You can keep a crosshair for each weapon or map and switch between them with one key.</p></div>
+</div>
+<div class="cap">An older IG+ version draws a shape layer as its texture. The shapes of your picked preset stay that way if you save your settings while you play on an older version.</div>
+</section>
+
+</section>
+
+<section style="display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<h3>Also in Next Netcode</h3>
+<p style="max-width:46rem">Always on unless a line names a setting.</p>
+</div>
+<div class="card"><div class="fix">
+<div class="cell"><h4>Hits and hitboxes</h4><ul>
+<li>Crouching now protects your head from shots fired from above as it does on LAN.</li>
+<li>A player walking up stairs keeps their full head hitbox.</li>
+<li>Standing up from a crouch gives your full hitbox back in 0.1 seconds instead of about 0.3.</li>
+<li>A crouched player knocked into the air or walking off a ledge is full size in the air as in the base game.</li>
+<li>Crouching protects you from point-blank flak, rockets, grenades, bio and pulse balls.</li>
+<li>Ripper blades no longer headshot crouched players at very close range.</li>
+<li>No more hit sound and hit marker on a player someone else just fragged.</li>
+<li>A shot at a player who just respawned counts when your screen shows them.</li>
+<li>A player fragged at point-blank range no longer leaves an invisible body that blocks players and shots.</li>
+<li>A shot fired right after the server corrects your position hits the same on your screen and on the server.</li>
+<li>Precise Rewind Time is now always part of ping compensation. Your shots still count where your screen showed them after a lag spike and while a player joins.</li>
+<li>The server keeps one second of positions, so higher pings stay compensated.</li>
+<li>Reduce EyeHeight In Air: your shots leave from your lowered view.</li>
+<li>Animation Adaptive Head Hitbox (Weapon Settings): the head hitbox follows the head you see on every frame.</li>
+</ul></div>
+<div class="cell"><h4>Shock rifle</h4><ul>
+<li>A combo on a ball just before it hits a wall or the floor now deals its damage.</li>
+<li>A beam that touches the edge of your ball shows the combo at once.</li>
+<li>You no longer see two combo explosions for one combo.</li>
+<li>No more combo ring that does nothing after your ball already hit an enemy. The server waits a moment for your shot.</li>
+<li>Other players no longer see your rifle keep playing its fire animation after one shot.</li>
+</ul></div>
+<div class="cell"><h4>Pulse gun</h4><ul>
+<li>The beam hit sound plays about twice as often. A beam that hits no longer goes quiet. Damage and push are the same.</li>
+<li>The beam no longer looks like it goes through floors and ledges.</li>
+<li>A strafing player can no longer take damage in two places from one beam.</li>
+<li>Pulse and shock beams fired from behind cover show for other players.</li>
+<li>A shield belt glows when a player is only partly in view.</li>
+</ul></div>
+<div class="cell"><h4>Splash and projectiles</h4><ul>
+<li>A rocket jump costs the same health as in the base game. Splash on other players is unchanged.</li>
+<li>Enhanced Splash: a blast on a step hurts players a few steps up.</li>
+<li>Flak slug blast chunks start at the blast as in the base game.</li>
+<li>Flak chunks from a player with ping no longer lose damage too early.</li>
+<li>Your own flak slug, bio gel and charged glob fly the same arc on your screen as on the server.</li>
+<li>With fewer than six rockets left, grenades no longer show early and one short.</li>
+</ul></div>
+<div class="cell"><h4>Weapons and switching</h4><ul>
+<li>The Impact Hammer no longer goes off by itself after a fast switch to it.</li>
+<li>Predicted Switching: a switch right after a pickup no longer leaves you on the wrong weapon.</li>
+<li>A weapon handed to you as you join fires without selecting it again.</li>
+<li>You can't pick up your own thrown weapon until it has landed and 1.5 seconds have passed. Other players can grab it at any time.</li>
+<li>A thrown weapon falls smoothly and no longer gets lost in a wall.</li>
+</ul></div>
+<div class="cell"><h4>Movement</h4><ul>
+<li>A push from a shot now moves your view to your new spot over 0.1 seconds. Before, it snapped there one ping later. A boost from a teammate shows it most.</li>
+<li>Smooth Lift Jump works without Camera-Only Correction Smoothing too.</li>
+<li>Push-Safe Aim with Camera-Only Correction Smoothing: your shots go through your crosshair while your view eases.</li>
+<li>Player bodies tilt with their aim in the first life after warm-up.</li>
+</ul></div>
+<div class="cell"><h4>Match start and server</h4><ul>
+<li>You get one translocator and one Enforcer at match start. Before, the first life after warm-up gave two of each.</li>
+<li>The spawn light and sound show only where a player spawns.</li>
+<li>A team message that ends in a single % no longer crashes the server. "hp 100%" was enough.</li>
+</ul></div>
+<div class="cell"><h4>HUD and menus</h4><ul>
+<li>After a death the ammo, weapon bar, armor and boots clear at the same moment as your health.</li>
+<li>Spectators see how many jump boot charges the player has left.</li>
+<li>The frame rate no longer drops while the Client tab of the settings menu is open.</li>
+<li>The menu grays out settings a server forces while you play. They no longer stay in your settings after you leave.</li>
+<li>The menu grays out a box that another setting decides and names that setting.</li>
+<li>The Disable Mouse Smoothing box is gone. Your mouse always uses raw input. Raw input has been the default since 2021.</li>
+</ul></div>
+<div class="cell"><h4>Skins and colors</h4><ul>
+<li>Color - Friendlies and Color - Enemies: teammates and enemies can be green or gold as well as red and blue.</li>
+<li>A shield belt glows in the color of the forced skin.</li>
+<li>Corpses and players who feign death wear the forced skin.</li>
+<li>Forced models always apply to a player who joins.</li>
+</ul></div>
+<div class="cell"><h4>Demos</h4><ul>
+<li>Server demos record what every player saw. Follow a player to see their aim, their messages and their announcer.</li>
+<li>Client demos show your projectiles and combos as your screen showed them.</li>
+<li>Demos show the match timer and the boots counter.</li>
+<li>469f: players are no longer invisible in a demo opened from the udemo demo manager.</li>
+</ul></div>
+</div></div>
+</section>
+
+<section class="card"><div class="grid">
+<div class="cell t">
+<h2>New things you can set yourself</h2>
+<ul>
+<li>Color - Friendlies and Color - Enemies, below the forced skin choices.</li>
+<li>Flip Animation Fix, under Advanced: Off or Finish Flip.</li>
+<li>Location Offset Fix is off by default. It only shows on UT 469a and 469b where the game needs it.</li>
+</ul>
+</div>
+<div class="cell t">
+<h2>For server admins</h2>
+<ul>
+<li>Adaptive Buffering and Tick Interpolation are in Server Settings. Fire Time Order is in Weapon Settings.</li>
+<li>New mutators NextIG, NextSA and NextSDOM: InstaGib, Sniper Arena and sDOM with hit detection on the server.</li>
+<li>ThrowPickupDelay sets how long a player waits to take back their own thrown weapon. It is 1.5 seconds by default.</li>
+<li>New servers start with ping compensation, client-side animations and Enhanced Splash Rockets on.</li>
+<li>Sub Tick Compensation and Precise Rewind Time are now part of ping compensation and have no box of their own.</li>
+<li>Server Extrapolation, TeleRadius and WarmupTimeLimit are gone. So are the mutators MutFraggerArena, NewNetArena, DisableNewNet and DisableWeapons.</li>
+</ul>
+</div>
+</div></section>
+
+<p class="note">The notes for each test build are on <a href="https://github.com/rxut/InstaGibPlus/releases">GitHub</a>. How Next InstaGib differs from Current InstaGib: <a href="https://rxut.github.io/next-instagib/">Next Netcode InstaGib vs Current IG+ InstaGib</a>.</p>
+
+</div>
+</body>
+</html>
