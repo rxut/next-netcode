@@ -76,6 +76,12 @@ h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;le
 @keyframes ig-s-move{0%{visibility:visible}7%{visibility:hidden}21%{visibility:visible}25%{visibility:hidden}40%{visibility:visible}57%{visibility:hidden}71%{visibility:visible}75%{visibility:hidden}90%{visibility:visible}100%{visibility:visible}}
 @keyframes ig-s-stall{0%{visibility:hidden}7%{visibility:visible}16%{visibility:hidden}25%{visibility:visible}35%{visibility:hidden}57%{visibility:visible}66%{visibility:hidden}75%{visibility:visible}85%{visibility:hidden}100%{visibility:hidden}}
 @keyframes ig-s-jump{0%{visibility:hidden}16%{visibility:visible}21%{visibility:hidden}35%{visibility:visible}40%{visibility:hidden}66%{visibility:visible}71%{visibility:hidden}85%{visibility:visible}90%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-true{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}14%{left:8%;top:70%}44%{left:38%;top:70%}56%{left:50%;top:25%}88%{left:82%;top:25%;opacity:1}94%{left:88%;top:25%;opacity:0}100%{left:88%;top:25%;opacity:0}}
+@keyframes ig-guess{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}18%{left:8%;top:70%}48%{left:38%;top:70%}55%{left:45%;top:70%}58%{left:48%;top:32.5%}60%{left:50%;top:25%}88%{left:78%;top:25%;opacity:1}94%{left:84%;top:25%;opacity:0}100%{left:84%;top:25%;opacity:0}}
+@keyframes ig-drawn{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}18%{left:8%;top:70%}48%{left:38%;top:70%}60%{left:50%;top:25%}88%{left:78%;top:25%;opacity:1}94%{left:84%;top:25%;opacity:0}100%{left:84%;top:25%;opacity:0}}
+@keyframes ig-g1{0%{visibility:visible}48%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-g2{0%{visibility:hidden}48%{visibility:visible}58%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-g3{0%{visibility:hidden}58%{visibility:visible}100%{visibility:visible}}
 /* projectile: the server has it at 35% from the start; Current draws it there, Next draws it from the gun */
 @keyframes ig-pop{0%{left:35%;opacity:0}4%{left:35%;opacity:0}4.01%{left:35%;opacity:1}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
 @keyframes ig-glide{0%{left:0%;opacity:0}4%{left:0%;opacity:0}4.01%{left:0%;opacity:1}20%{left:48.7%}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
@@ -205,9 +211,19 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="pt-h"><div class="n">02</div><div><h3>Your game guesses where other players are</h3><span class="tag srv">Server setting: Tick Interpolation</span></div></div>
 <div class="card"><div class="grid">
 <div class="cell"><div class="lbl cur">Current NW IG+</div>
-<p>Your game moves every other player forward at their last speed until the next update arrives. That is a guess. When a player with an unstable ping dodges, the update can come late and the guess carries the dodge on. Then your game pulls the player back.</p>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot runs straight on past the change of direction and is then pulled back" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot a" style="animation:ig-guess 7s linear infinite"></div></div>
+<div class="st"><div class="a" style="animation:ig-g1 7s step-end infinite">The player runs.</div><div class="a" style="visibility:hidden;animation:ig-g2 7s step-end infinite">A change of direction. The guess runs on.</div><div class="a" style="visibility:hidden;animation:ig-g3 7s step-end infinite">Update arrives. A pull back.</div></div>
+<div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d"></i>Where your game draws them</div><div><i class="m"></i>Where the player changes direction</div></div>
+</div>
+<p>Your game moves every other player forward at their last speed until the next update arrives. That is a guess. When a player with an unstable ping changes direction the guess runs on. Then your game pulls the player back.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot follows the ring through the change of direction" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot new a" style="animation:ig-drawn 7s linear infinite"></div></div>
+<div class="st"><div>Drawn between two real updates.</div></div>
+<div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d new"></i>Where your game draws them</div><div><i class="m"></i>Where the player changes direction</div></div>
+</div>
 <p>Tick Interpolation draws every other player between two real server updates, a little in the past. Only when a player's updates are late your game moves them on at their last speed for a moment. If the updates stay away they stand still. If your own connection lags for a moment, you see the other players where they are again as soon as updates arrive. Body, animation and crouch come from the same moment. A player on a moving lift is drawn standing on it. Your shot tells the server which moment you saw, and the server tests the players, shock balls and discs there.</p>
 </div>
 </div>
