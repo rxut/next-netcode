@@ -73,18 +73,9 @@ h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;le
 .leg .m{width:1px;height:12px;margin:0 5px;background:#f0eee8;border-radius:0}
 @keyframes ig-even{0%{left:0%}50%{left:100%}100%{left:0%}}
 @keyframes ig-burst{0%{left:0%}7%{left:14%}16%{left:14%}16.01%{left:32%}25%{left:50%}35%{left:50%}35.01%{left:70%}50%{left:100%}57%{left:86%}66%{left:86%}66.01%{left:68%}75%{left:50%}85%{left:50%}85.01%{left:30%}100%{left:0%}}
-@keyframes ig-true{0%{left:8%;opacity:0}4%{left:8%;opacity:1}18%{left:8%}39.7%{left:60%}92%{left:60%;opacity:1}100%{left:60%;opacity:0}}
-@keyframes ig-guess{0%{left:8%;opacity:0}4%{left:8%;opacity:1}18%{left:8%}48%{left:80%}52%{left:80%}60%{left:60%}92%{left:60%;opacity:1}100%{left:60%;opacity:0}}
-@keyframes ig-drawn{0%{left:8%;opacity:0}4%{left:8%;opacity:1}21%{left:8%}36%{left:44%}46%{left:44%}52.7%{left:60%}92%{left:60%;opacity:1}100%{left:60%;opacity:0}}
 @keyframes ig-s-move{0%{visibility:visible}7%{visibility:hidden}21%{visibility:visible}25%{visibility:hidden}40%{visibility:visible}57%{visibility:hidden}71%{visibility:visible}75%{visibility:hidden}90%{visibility:visible}100%{visibility:visible}}
 @keyframes ig-s-stall{0%{visibility:hidden}7%{visibility:visible}16%{visibility:hidden}25%{visibility:visible}35%{visibility:hidden}57%{visibility:visible}66%{visibility:hidden}75%{visibility:visible}85%{visibility:hidden}100%{visibility:hidden}}
 @keyframes ig-s-jump{0%{visibility:hidden}16%{visibility:visible}21%{visibility:hidden}35%{visibility:visible}40%{visibility:hidden}66%{visibility:visible}71%{visibility:hidden}85%{visibility:visible}90%{visibility:hidden}100%{visibility:hidden}}
-@keyframes ig-g1{0%{visibility:visible}40%{visibility:hidden}100%{visibility:hidden}}
-@keyframes ig-g2{0%{visibility:hidden}40%{visibility:visible}52%{visibility:hidden}100%{visibility:hidden}}
-@keyframes ig-g3{0%{visibility:hidden}52%{visibility:visible}100%{visibility:visible}}
-@keyframes ig-d1{0%{visibility:visible}36%{visibility:hidden}100%{visibility:hidden}}
-@keyframes ig-d2{0%{visibility:hidden}36%{visibility:visible}46%{visibility:hidden}100%{visibility:hidden}}
-@keyframes ig-d3{0%{visibility:hidden}46%{visibility:visible}100%{visibility:visible}}
 /* projectile: the server has it at 35% from the start; Current draws it there, Next draws it from the gun */
 @keyframes ig-pop{0%{left:35%;opacity:0}4%{left:35%;opacity:0}4.01%{left:35%;opacity:1}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
 @keyframes ig-glide{0%{left:0%;opacity:0}4%{left:0%;opacity:0}4.01%{left:0%;opacity:1}20%{left:48.7%}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
@@ -152,7 +143,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <h2>The biggest changes</h2>
 <ul class="num">
 <li><span>01</span><a href="#p1">Players with an unstable ping run evenly.</a></li>
-<li><span>02</span><a href="#p2">A dodge ends where it really ended.</a></li>
+<li><span>02</span><a href="#p2">Other players are drawn where they really ran.</a></li>
 <li><span>03</span><a href="#p3">Shots at players on moving lifts count as your screen shows them.</a></li>
 <li><span>04</span><a href="#p4">Projectiles from a high ping player leave the gun.</a></li>
 <li><span>05</span><a href="#p5">A telefrag counts when your screen shows you landing on them.</a></li>
@@ -171,7 +162,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <thead><tr><th style="width:30%"></th><th style="width:33%"><div class="lbl cur">Current NW IG+</div></th><th><div class="lbl new">Next Netcode NW IG+</div></th></tr></thead>
 <tbody>
 <tr><th scope="row">A player with an unstable ping</th><td data-l="Current NW IG+">Skips and teleports</td><td data-l="Next Netcode NW IG+">Runs evenly with Adaptive Buffering</td></tr>
-<tr><th scope="row">A lagging player dodges</th><td data-l="Current NW IG+">The dodge can go too far and snap back</td><td data-l="Next Netcode NW IG+">Ends where it ended with Tick Interpolation</td></tr>
+<tr><th scope="row">Where other players are drawn</th><td data-l="Current NW IG+">Guessed ahead from their last update</td><td data-l="Next Netcode NW IG+">Between two real updates with Tick Interpolation</td></tr>
 <tr><th scope="row">A player on a moving lift</th><td data-l="Current NW IG+">Tested a little too low or too high</td><td data-l="Next Netcode NW IG+">Tested where your screen shows them</td></tr>
 <tr><th scope="row">A rocket from a high ping player</th><td data-l="Current NW IG+">Appears in front of the gun</td><td data-l="Next Netcode NW IG+">Leaves the gun and catches up</td></tr>
 <tr><th scope="row">A telefrag on a running flag carrier</th><td data-l="Current NW IG+">Takes several tries</td><td data-l="Next Netcode NW IG+">Counts when your screen shows it</td></tr>
@@ -211,26 +202,16 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </section>
 
 <section id="p2" class="pt">
-<div class="pt-h"><div class="n">02</div><div><h3>A dodge goes further on your screen than it really did</h3><span class="tag srv">Server setting: Tick Interpolation</span></div></div>
+<div class="pt-h"><div class="n">02</div><div><h3>Your game guesses where other players are</h3><span class="tag srv">Server setting: Tick Interpolation</span></div></div>
 <div class="card"><div class="grid">
 <div class="cell"><div class="lbl cur">Current NW IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot runs past the end of the dodge and is then pulled back"><div class="ln"></div><div class="mk" style="left:60%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot a" style="animation:ig-guess 7s linear infinite"></div></div>
-<div class="st"><div class="a" style="animation:ig-g1 7s step-end infinite">The player dodges.</div><div class="a" style="visibility:hidden;animation:ig-g2 7s step-end infinite">Update late. The guess runs on.</div><div class="a" style="visibility:hidden;animation:ig-g3 7s step-end infinite">Update arrives. A pull back.</div></div>
-<div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d"></i>Where your game draws them</div><div><i class="m"></i>End of the dodge</div></div>
-</div>
 <p>Your game moves every other player forward at their last speed until the next update arrives. That is a guess. When a player with an unstable ping dodges, the update can come late and the guess carries the dodge on. Then your game pulls the player back.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot follows the ring a little behind, stops briefly and ends where the dodge ended"><div class="ln"></div><div class="mk" style="left:60%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot new a" style="animation:ig-drawn 7s linear infinite"></div></div>
-<div class="st"><div class="a" style="animation:ig-d1 7s step-end infinite">The player dodges.</div><div class="a" style="visibility:hidden;animation:ig-d2 7s step-end infinite">Update late. A short stop.</div><div class="a" style="visibility:hidden;animation:ig-d3 7s step-end infinite">Update arrives. No pull back.</div></div>
-<div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d new"></i>Where your game draws them</div><div><i class="m"></i>End of the dodge</div></div>
-</div>
-<p>Tick Interpolation draws every other player between two real server updates, a little in the past. When an update is late your game carries the player on for two server ticks at most. Then they stand still. If your own connection lags for a moment, you see the other players where they are again as soon as updates arrive. Body, animation and crouch come from the same moment. A player on a moving lift is drawn standing on it. Your shot tells the server which moment you saw, and the server tests the players, shock balls and discs there.</p>
+<p>Tick Interpolation draws every other player between two real server updates, a little in the past. Only when a player's updates are late your game moves them on at their last speed for a moment. If the updates stay away they stand still. If your own connection lags for a moment, you see the other players where they are again as soon as updates arrive. Body, animation and crouch come from the same moment. A player on a moving lift is drawn standing on it. Your shot tells the server which moment you saw, and the server tests the players, shock balls and discs there.</p>
 </div>
 </div>
-<div class="why"><div class="pill">Improvement for you</div><p>You see where a player really ran. A late update now shows as a short stop.</p></div>
+<div class="why"><div class="pill">Improvement for you</div><p>You see where a player really ran while their updates arrive. Your shot counts where your screen showed them.</p></div>
 </div>
 <div class="card"><div class="cell" style="gap:14px">
 <h2>Both settings in the game</h2>
