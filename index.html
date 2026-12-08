@@ -131,7 +131,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <h1><span class="y">Next Netcode NW IG+</span> <span class="g">vs</span> Current NW IG+</h1>
 <div style="display:flex;flex-direction:column;gap:14px;max-width:54rem">
 <div class="who"><div class="k"><div class="lbl big cur">Current NW IG+</div></div><div class="v">The IG+ build from October.<small>InstaGibPlus_next-netcode-f93fb83e</small></div></div>
-<div class="who"><div class="k"><div class="lbl big new">Next Netcode NW IG+</div></div><div class="v">The newest build has 25 new features and about 190 bug fixes and improvements in 298 commits. Tested it in 25 builds on the TDM, iCTF, saCTF, CTF NW and FFA servers.</div></div>
+<div class="who"><div class="k"><div class="lbl big new">Next Netcode NW IG+</div></div><div class="v">The newest build has 25 new features and about 200 bug fixes and improvements in 316 commits. Tested it in 29 builds on the TDM, iCTF, saCTF, CTF NW and FFA servers.</div></div>
 </div>
 </header>
 
@@ -157,6 +157,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li><span>07</span><a href="#p7">Weapons fire at the same rate at every frame rate.</a></li>
 <li><span>08</span><a href="#p8">The player who clicked first wins the trade.</a></li>
 <li><span>09</span><a href="#p9">Crosshair Factory 2.0 keeps 16 crosshairs with shapes.</a></li>
+<li><span>10</span><a href="#p10">Kickers and jump pads no longer pull you back down.</a></li>
 </ul>
 </div>
 </div></section>
@@ -176,6 +177,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <tr><th scope="row">Fire rate at a low frame rate</th><td data-l="Current NW IG+">Can be slower</td><td data-l="Next Netcode NW IG+">The same at every frame rate</td></tr>
 <tr><th scope="row">Crosshairs in the Crosshair Factory</th><td data-l="Current NW IG+">One crosshair with 10 layers</td><td data-l="Next Netcode NW IG+">16 crosshairs with 32 layers and shapes</td></tr>
 <tr><th scope="row">Two shots in the same server tick</th><td data-l="Current NW IG+">Run in the order the packets arrive</td><td data-l="Next Netcode NW IG+">Run in the order the players fired</td></tr>
+<tr><th scope="row">Kickers and jump pads</th><td data-l="Current NW IG+">An edge launch can pull you back down</td><td data-l="Next Netcode NW IG+">Launches your screen showed stay launched</td></tr>
 </tbody></table></div>
 </section>
 
@@ -341,6 +343,11 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="arow"><div class="atxt"><h2>A forward flip lands as a pancake</h2><p>A forward flip often lands before its animation ends. In the base game the model then looks flat for a moment.</p><p>IG+ plays the flip to its end first. The rest of the flip plays up to 1.5 times as fast. Then it blends on into the landing or the next move. The free arm keeps more of its size on most models.</p><p>The female models often land about halfway through the flip. They can skip the landing crouch while the flip finishes.</p></div><div class="avid"><video src="clips/Flip_to_LandLgFr.mp4" autoplay muted loop playsinline controls preload="metadata"></video><video src="clips/Flip_female.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div></div>
 <div class="arow"><div class="atxt"><h2>A forward flip lands early on a ramp</h2><p>A forward flip can land while the model is still upside down. That happens up a ramp, onto a ramp or with a jump right at the landing. The base game then shows a pancake.</p><p>IG+ rolls the model forward into the landing instead. It is upright after 0.18 seconds and stays mostly inside its hitbox. The roll uses new frames for the five stock models and for the IG+ forced skins.</p></div><div class="avid"><video src="clips/Flip_ramp_male.mp4" autoplay muted loop playsinline controls preload="metadata"></video><video src="clips/Flip_ramp_female.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div></div>
 <div class="cell t">
+<h2>A player who respawns blends out of the pose they died in</h2>
+<p>When another player respawns, the base game blends them into standing from the last pose it drew before they died. For about a tenth of a second, the body at the spawn sits in a dodge, a flip or a crouch.</p>
+<p>IG+ draws a respawned player standing at once.</p>
+</div>
+<div class="cell t">
 <h2>Good to know</h2>
 <ul>
 <li>Movement stays the same. These fixes only change how the model is drawn. The landing animation plays a moment later when IG+ finishes a flip.</li>
@@ -436,6 +443,26 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="cap">An older IG+ version draws a shape layer as its texture. The shapes of your picked preset stay that way if you save your settings while you play on an older version.</div>
 </section>
 
+<section id="p10" class="pt">
+<div class="pt-h"><div class="n">10</div><div><h3>A kicker or jump pad pulls you back down</h3><span class="tag">Always on</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="chips"><div class="chip">Screen launches you</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server misses edge</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end">Pulled back down</div></div>
+</div>
+<p>Grazing the edge of a kicker or jump pad can launch your game client while missing the server by a fraction of a unit. A swJumpPad placed next to a wall can also sit slightly off on the server because the engine pushes it out of the wall. When the server sends a correction, it pulls you back down.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="chips"><div class="chip">Screen launches you</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server checks within 10 units</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end new">Launch stays</div></div>
+</div>
+<p>Each movement packet tells the server when a kicker or jump pad launched you. If the server has you within 10 units of that kicker or pad, it runs the launch too, and any correction replay keeps it. A swJumpPad next to a wall stays at its real spot on the server so both sides match.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>A kicker or jump pad launch your screen showed is no longer pulled back down.</p></div>
+</div>
+</section>
+
 </section>
 
 <section style="display:flex;flex-direction:column;gap:20px">
@@ -459,6 +486,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li>The server keeps one second of positions, so higher pings stay compensated.</li>
 <li>Reduce EyeHeight In Air: your shots leave from your lowered view.</li>
 <li>Animation Adaptive Head Hitbox (Weapon Settings): the head hitbox follows the head you see on every frame.</li>
+<li>A hit on a player's rewound copy sends its push through the damage mutators, so spawn protection stops the push too.</li>
 </ul></div>
 <div class="cell"><h4>Shock rifle</h4><ul>
 <li>A combo on a ball just before it hits a wall or the floor now deals its damage.</li>
@@ -495,6 +523,9 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li>Smooth Lift Jump works without Camera-Only Correction Smoothing too.</li>
 <li>Push-Safe Aim with Camera-Only Correction Smoothing: your shots go through your crosshair while your view eases.</li>
 <li>Player bodies tilt with their aim in the first life after warm-up.</li>
+<li>When you get gibbed, your death camera stays where you died instead of jumping on late server corrections.</li>
+<li>NewAssault: a teammate's rockets push a rewound teammate one at a time, so ping no longer stacks the push of a team launch.</li>
+<li>NewAssault: a hammer on a teammate in the air launches them from the moment the hammerer saw, so the boost no longer drops with ping.</li>
 </ul></div>
 <div class="cell"><h4>Match start and server</h4><ul>
 <li>You get one translocator and one Enforcer at match start. Before, the first life after warm-up gave two of each.</li>
@@ -518,7 +549,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="cell"><h4>Demos</h4><ul>
 <li>Server demos record what every player saw. Follow a player to see their aim, their messages and their announcer.</li>
 <li>Client demos show your projectiles and combos as your screen showed them.</li>
-<li>Demos show the match timer and the boots counter.</li>
+<li>Server and client demos both play back with the IG+ HUD, showing the match timer and the boots counter.</li>
 <li>469f: players are no longer invisible in a demo opened from the udemo demo manager.</li>
 </ul></div>
 </div></div>
