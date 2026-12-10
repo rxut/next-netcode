@@ -79,6 +79,15 @@ h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;le
 @keyframes ig-true{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}14%{left:8%;top:70%}44%{left:38%;top:70%}56%{left:50%;top:25%}88%{left:82%;top:25%;opacity:1}94%{left:88%;top:25%;opacity:0}100%{left:88%;top:25%;opacity:0}}
 @keyframes ig-guess{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}18%{left:8%;top:70%}48%{left:38%;top:70%}55%{left:45%;top:70%}58%{left:48%;top:32.5%}60%{left:50%;top:25%}88%{left:78%;top:25%;opacity:1}94%{left:84%;top:25%;opacity:0}100%{left:84%;top:25%;opacity:0}}
 @keyframes ig-drawn{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}18%{left:8%;top:70%}48%{left:38%;top:70%}60%{left:50%;top:25%}88%{left:78%;top:25%;opacity:1}94%{left:84%;top:25%;opacity:0}100%{left:84%;top:25%;opacity:0}}
+@keyframes ig-ds{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}56%{left:73%;top:75%}59%{left:79%;top:50%}63%{left:87%;top:50%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
+@keyframes ig-dc{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:34%;top:44%}22.01%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}40%{left:41%;top:75%}40.01%{left:49%;top:75%}56%{left:73%;top:75%}59%{left:79%;top:50%}63%{left:87%;top:50%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
+@keyframes ig-dns{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}36%{left:43%;top:75%}39%{left:49%;top:50%}43%{left:57%;top:50%}46%{left:63%;top:75%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
+@keyframes ig-dnc{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:34%;top:44%}22.01%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}36%{left:43%;top:75%}39%{left:49%;top:50%}43%{left:57%;top:50%}46%{left:63%;top:75%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
+@keyframes ig-h1{0%{visibility:visible}16%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-h2{0%{visibility:hidden}16%{visibility:visible}34%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-h3{0%{visibility:hidden}34%{visibility:visible}56%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-h4{0%{visibility:hidden}56%{visibility:visible}100%{visibility:visible}}
+@keyframes ig-h5{0%{visibility:hidden}34%{visibility:visible}100%{visibility:visible}}
 @keyframes ig-g1{0%{visibility:visible}48%{visibility:hidden}100%{visibility:hidden}}
 @keyframes ig-g2{0%{visibility:hidden}48%{visibility:visible}58%{visibility:hidden}100%{visibility:hidden}}
 @keyframes ig-g3{0%{visibility:hidden}58%{visibility:visible}100%{visibility:visible}}
@@ -158,6 +167,8 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li><span>08</span><a href="#p8">The player who clicked first wins the trade.</a></li>
 <li><span>09</span><a href="#p9">Crosshair Factory 2.0 keeps 16 crosshairs with shapes.</a></li>
 <li><span>10</span><a href="#p10">Kickers and jump pads no longer pull you back down.</a></li>
+<li><span>11</span><a href="#p11">A hit as you dodge no longer delays your next dodge.</a></li>
+<li><span>12</span><a href="#p12">A hit counts after you run into a player.</a></li>
 </ul>
 </div>
 </div></section>
@@ -178,6 +189,8 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <tr><th scope="row">Crosshairs in the Crosshair Factory</th><td data-l="Current NW IG+">One crosshair with 10 layers</td><td data-l="Next Netcode NW IG+">16 crosshairs with 32 layers and shapes</td></tr>
 <tr><th scope="row">Two shots in the same server tick</th><td data-l="Current NW IG+">Run in the order the packets arrive</td><td data-l="Next Netcode NW IG+">Run in the order the players fired</td></tr>
 <tr><th scope="row">Kickers and jump pads</th><td data-l="Current NW IG+">An edge launch can pull you back down</td><td data-l="Next Netcode NW IG+">Launches your screen showed stay launched</td></tr>
+<tr><th scope="row">A hit in the moment you dodge</th><td data-l="Current NW IG+">The landing snaps and the next dodge comes late</td><td data-l="Next Netcode NW IG+">The landing matches and you can dodge at once</td></tr>
+<tr><th scope="row">A shot right after you run into a player</th><td data-l="Current NW IG+">Can miss on the server</td><td data-l="Next Netcode NW IG+">Counts as your screen shows it</td></tr>
 </tbody></table></div>
 </section>
 
@@ -463,6 +476,50 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </div>
 </section>
 
+<section id="p11" class="pt">
+<div class="pt-h"><div class="n">11</div><div><h3>You get hit as you dodge and your next dodge comes late</h3><span class="tag">Always on</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="After the hit the dot slows at the landing, snaps to the ring and dodges late" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,75 100,75" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:24%;top:75%"></div><div class="ring a" style="animation:ig-ds 8s linear infinite"></div><div class="dot a" style="animation:ig-dc 8s linear infinite"></div></div>
+<div class="st"><div class="a" style="animation:ig-h1 8s step-end infinite">You run and press dodge.</div><div class="a" style="visibility:hidden;animation:ig-h2 8s step-end infinite">A shot hits you. Dodge refused.</div><div class="a" style="visibility:hidden;animation:ig-h3 8s step-end infinite">Landing snaps. Dodge key waits.</div><div class="a" style="visibility:hidden;animation:ig-h4 8s step-end infinite">The dodge comes late.</div></div>
+<div class="leg"><div><i class="r"></i>Where the server has you</div><div><i class="d"></i>Where your screen has you</div><div><i class="m"></i>Where the shot hits you</div></div>
+</div>
+<p>When a shot pushes you in the same moment you press dodge, the server does not count the dodge. Your game still treats the landing as the end of a dodge. It slows you down and then snaps you to where the server has you. After that your game makes you wait before the next dodge.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="After the hit the dot lands with the ring and dodges at once" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,75 100,75" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:24%;top:75%"></div><div class="ring a" style="animation:ig-dns 8s linear infinite"></div><div class="dot new a" style="animation:ig-dnc 8s linear infinite"></div></div>
+<div class="st"><div class="a" style="animation:ig-h1 8s step-end infinite">You run and press dodge.</div><div class="a" style="visibility:hidden;animation:ig-h2 8s step-end infinite">A shot hits you. Dodge refused.</div><div class="a" style="visibility:hidden;animation:ig-h5 8s step-end infinite">Landing matches. You dodge at once.</div></div>
+<div class="leg"><div><i class="r"></i>Where the server has you</div><div><i class="d new"></i>Where your screen has you</div><div><i class="m"></i>Where the shot hits you</div></div>
+</div>
+<p>The server tells your game with every correction whether it counted the dodge. Your landing matches the server and you can dodge again right away. The dodge you pressed is still lost, because the shot hit you first on the server.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>After a hit in the moment you dodge, your landing no longer snaps and your next dodge is not delayed.</p></div>
+</div>
+</section>
+
+<section id="p12" class="pt">
+<div class="pt-h"><div class="n">12</div><div><h3>You run into a player and your hit does not count</h3><span class="tag">Always on</span></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Current NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="chips"><div class="chip">Your screen shows a hit</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server has you a step away</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end">No hit</div></div>
+</div>
+<p>Running into a teammate or an enemy can leave you in a different spot on the server than on your screen. The server fired your shot from its own spot, so a hit on your screen could miss.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="chips"><div class="chip">Your screen shows a hit</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server tests the line you saw</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end new">Hit counts</div></div>
+</div>
+<p>The server tests the players along the line your screen showed. This works for the sniper rifle and the shock beam. Your shock balls and combos work as before.</p>
+</div>
+</div>
+<div class="why"><div class="pill">Improvement for you</div><p>A hit your screen showed counts when you fire right after you ran into a player.</p></div>
+</div>
+</section>
+
 </section>
 
 <section style="display:flex;flex-direction:column;gap:20px">
@@ -481,7 +538,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li>No more hit sound and hit marker on a player someone else just fragged.</li>
 <li>A shot at a player who just respawned counts when your screen shows them.</li>
 <li>A player fragged at point-blank range no longer leaves an invisible body that blocks players and shots.</li>
-<li>A shot fired right after the server corrects your position hits the same on your screen and on the server.</li><li>A sniper or shock beam hit your screen showed counts when you fire right after you ran into another player.</li>
+<li>A shot fired right after the server corrects your position hits the same on your screen and on the server.</li>
 <li>Precise Rewind Time is now always part of ping compensation. Your shots still count where your screen showed them after a lag spike and while a player joins.</li>
 <li>The server keeps one second of positions, so higher pings stay compensated.</li>
 <li>Reduce EyeHeight In Air: your shots leave from your lowered view.</li>
@@ -523,7 +580,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li>Smooth Lift Jump works without Camera-Only Correction Smoothing too.</li>
 <li>Push-Safe Aim with Camera-Only Correction Smoothing: your shots go through your crosshair while your view eases.</li>
 <li>Player bodies tilt with their aim in the first life after warm-up.</li>
-<li>When you get gibbed, your death camera stays where you died instead of jumping on late server corrections.</li><li>When you get hit in the same moment you press dodge, your landing no longer snaps and you can dodge again right away.</li>
+<li>When you get gibbed, your death camera stays where you died instead of jumping on late server corrections.</li>
 <li>NewAssault: a teammate's rockets push a rewound teammate one at a time, so ping no longer stacks the push of a team launch.</li>
 <li>NewAssault: a hammer on a teammate in the air launches them from the moment the hammerer saw, so the boost no longer drops with ping.</li>
 </ul></div>
