@@ -131,7 +131,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <h1><span class="y">Next Netcode NW IG+</span> <span class="g">vs</span> Current NW IG+</h1>
 <div style="display:flex;flex-direction:column;gap:14px;max-width:54rem">
 <div class="who"><div class="k"><div class="lbl big cur">Current NW IG+</div></div><div class="v">The IG+ build from October.<small>InstaGibPlus_next-netcode-f93fb83e</small></div></div>
-<div class="who"><div class="k"><div class="lbl big new">Next Netcode NW IG+</div></div><div class="v">The newest build has 25 new features and about 200 bug fixes and improvements in 316 commits. Tested it in 29 builds on the TDM, iCTF, saCTF, CTF NW and FFA servers.</div></div>
+<div class="who"><div class="k"><div class="lbl big new">Next Netcode NW IG+</div></div><div class="v">The newest build has 25 new features and about 200 bug fixes and improvements in 341 commits. Tested it in 32 builds on the TDM, iCTF, saCTF, CTF NW and FFA servers.</div></div>
 </div>
 </header>
 
@@ -201,7 +201,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="st"><div>Moves play evenly, a little later.</div></div>
 <div class="leg"><div><i class="r"></i>On their own screen</div><div><i class="d new"></i>On your screen</div></div>
 </div>
-<p>Adaptive Buffering queues the moves of that player and plays them at the pace the player made them. Only that player gets extra delay, up to 100 ms. It shows in their scoreboard ping. A move later than that still shows as a jump. A player with a stable ping is not queued.</p>
+<p>Adaptive Buffering queues the moves of that player and plays them at the pace the player made them. Only that player gets extra delay, up to 40 ms by default. It shows in their scoreboard ping. A move later than that still shows as a jump. The delay goes away right after their ping is stable again. A player with a stable ping is not queued.</p>
 </div>
 </div>
 <div class="why"><div class="pill">Improvement for you</div><p>That player runs evenly on your screen and you can aim at them. With stable pings nothing changes.</p></div>
@@ -340,7 +340,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="arow"><div class="atxt"><h2>The arm disappears into the chest when a player starts strafing left</h2><p>Starting a strafe to the left from standing pulls that arm through the body. The legs also go thin.</p><p>IG+ moves the arm in front of the chest before it swings behind the body. The legs keep more of their shape. The shoulder still shrinks. It shrinks the most on the Female Soldier.</p></div><video src="clips/StillFrRp_to_StrafeL.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
 <div class="arow"><div class="atxt"><h2>Legs fold when a player lands and strafes left</h2><p>Landing and then strafing left folds the legs and the arm.</p><p>IG+ turns them instead. It also turns the free arm when a player lands and stays standing. Some landings still keep the old blend.</p></div><video src="clips/LandLgFr_to_StrafeL.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
 <div class="arow"><div class="atxt"><h2>Legs fold going from a crouch into a strafe to the right</h2><p>Going from a crouch into a strafe to the right folds the legs and the free arm.</p><p>IG+ turns both instead. The legs can still get thin. The shoulder of the Boss barely changes.</p></div><video src="clips/DuckWlkL_to_StrafeR.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div>
-<div class="arow"><div class="atxt"><h2>A forward flip lands as a pancake</h2><p>A forward flip often lands before its animation ends. In the base game the model then looks flat for a moment.</p><p>IG+ plays the flip to its end first. The rest of the flip plays up to 1.5 times as fast. Then it blends on into the landing or the next move. The free arm keeps more of its size on most models.</p><p>The female models often land about halfway through the flip. They can skip the landing crouch while the flip finishes.</p></div><div class="avid"><video src="clips/Flip_to_LandLgFr.mp4" autoplay muted loop playsinline controls preload="metadata"></video><video src="clips/Flip_female.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div></div>
+<div class="arow"><div class="atxt"><h2>A forward flip lands as a pancake</h2><p>A forward flip often lands before its animation ends. In the base game the model then looks flat for a moment.</p><p>IG+ plays the flip to its end first. The rest of the flip plays up to 1.5 times as fast. Then it blends on into the landing or the next move. The free arm keeps more of its size on most models.</p><p>The flip of a female model turns at the same speed as a male model.</p></div><div class="avid"><video src="clips/Flip_to_LandLgFr.mp4" autoplay muted loop playsinline controls preload="metadata"></video><video src="clips/Flip_female.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div></div>
 <div class="arow"><div class="atxt"><h2>A forward flip lands early on a ramp</h2><p>A forward flip can land while the model is still upside down. That happens up a ramp, onto a ramp or with a jump right at the landing. The base game then shows a pancake.</p><p>IG+ rolls the model forward into the landing instead. It is upright after 0.18 seconds and stays mostly inside its hitbox. The roll uses new frames for the five stock models and for the IG+ forced skins.</p></div><div class="avid"><video src="clips/Flip_ramp_male.mp4" autoplay muted loop playsinline controls preload="metadata"></video><video src="clips/Flip_ramp_female.mp4" autoplay muted loop playsinline controls preload="metadata"></video></div></div>
 <div class="cell t">
 <h2>A player who respawns blends out of the pose they died in</h2>
@@ -351,7 +351,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <h2>Good to know</h2>
 <ul>
 <li>Movement stays the same. These fixes only change how the model is drawn. The landing animation plays a moment later when IG+ finishes a flip.</li>
-<li>The drawn head can be away from the head that the server checks for headshots after a flip. That lasts until the model catches up. It takes longest on the female models.</li>
+<li>The drawn head can be away from the head that the server checks for headshots after a flip. That lasts until the model catches up.</li>
 <li>IG+ can still add one still frame. You can get it at the end of a step, at the start of a move or at the end of a flip.</li>
 <li>The new frames are made for the five stock models and for the IG+ forced skins. Custom models keep the old blend. The frames don't remove all folding. How much they help depends on the model and the move.</li>
 <li>Switching strafe direction has new frames with every weapon. The other new frames are for the animations of the bigger weapons. The Enforcer and the translocator mostly use other animations and keep the old blend.</li>
@@ -481,7 +481,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li>No more hit sound and hit marker on a player someone else just fragged.</li>
 <li>A shot at a player who just respawned counts when your screen shows them.</li>
 <li>A player fragged at point-blank range no longer leaves an invisible body that blocks players and shots.</li>
-<li>A shot fired right after the server corrects your position hits the same on your screen and on the server.</li>
+<li>A shot fired right after the server corrects your position hits the same on your screen and on the server.</li><li>A sniper or shock beam hit your screen showed counts when you fire right after you ran into another player.</li>
 <li>Precise Rewind Time is now always part of ping compensation. Your shots still count where your screen showed them after a lag spike and while a player joins.</li>
 <li>The server keeps one second of positions, so higher pings stay compensated.</li>
 <li>Reduce EyeHeight In Air: your shots leave from your lowered view.</li>
@@ -523,7 +523,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li>Smooth Lift Jump works without Camera-Only Correction Smoothing too.</li>
 <li>Push-Safe Aim with Camera-Only Correction Smoothing: your shots go through your crosshair while your view eases.</li>
 <li>Player bodies tilt with their aim in the first life after warm-up.</li>
-<li>When you get gibbed, your death camera stays where you died instead of jumping on late server corrections.</li>
+<li>When you get gibbed, your death camera stays where you died instead of jumping on late server corrections.</li><li>When you get hit in the same moment you press dodge, your landing no longer snaps and you can dodge again right away.</li>
 <li>NewAssault: a teammate's rockets push a rewound teammate one at a time, so ping no longer stacks the push of a team launch.</li>
 <li>NewAssault: a hammer on a teammate in the air launches them from the moment the hammerer saw, so the boost no longer drops with ping.</li>
 </ul></div>
@@ -569,7 +569,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <ul>
 <li>Adaptive Buffering and Tick Interpolation are in Server Settings. Fire Time Order is in Weapon Settings.</li>
 <li>New mutators NextIG, NextSA and NextSDOM: InstaGib, Sniper Arena and sDOM with hit detection on the server.</li>
-<li>ThrowPickupDelay sets how long a player waits to take back their own thrown weapon. It is 1.5 seconds by default.</li>
+<li>ThrowPickupDelay sets how long a player waits to take back their own thrown weapon. It is 1.5 seconds by default.</li><li>ShockComboRewindMax and PingCompensationMax are 250 ms by default. AdaptiveBufferingMax is 40 ms by default.</li>
 <li>New servers start with ping compensation, client-side animations and Enhanced Splash Rockets on.</li>
 <li>Sub Tick Compensation and Precise Rewind Time are now part of ping compensation and have no box of their own.</li>
 <li>Server Extrapolation, TeleRadius and WarmupTimeLimit are gone. So are the mutators MutFraggerArena, NewNetArena, DisableNewNet and DisableWeapons.</li>
