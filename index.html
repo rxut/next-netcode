@@ -48,9 +48,9 @@ ul.num li span{font:13px/26px "Geist Mono",ui-monospace,Menlo,monospace;color:#8
 section.pt{display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px}
 .pt-h{display:flex;align-items:flex-start;gap:16px}
 .pt-h .n{font:13px/clamp(27px,6.8vw,34px) "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;flex:none}
-.pt-h div{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.pt-h div{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
 h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;letter-spacing:-0.02em;text-wrap:balance}
-.tag{white-space:nowrap;font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:1px 10px;border-radius:999px;border:1px solid #2a2a28;color:#8e8d87}
+.tag{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:1px 10px;border-radius:999px;border:1px solid #2a2a28;color:#8e8d87}
 .tag.srv{border-color:#f0eee8;color:#f0eee8}
 .why{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:22px clamp(20px,5vw,28px);background:#131312}
 .pill{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:999px;background:#edc54a;color:#0d0d0c;flex:none}
@@ -140,7 +140,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <h1><span class="y">Next Netcode NW IG+</span> <span class="g">vs</span> Current NW IG+</h1>
 <div style="display:flex;flex-direction:column;gap:14px;max-width:54rem">
 <div class="who"><div class="k"><div class="lbl big cur">Current NW IG+</div></div><div class="v">The IG+ build from October.<small>InstaGibPlus_next-netcode-f93fb83e</small></div></div>
-<div class="who"><div class="k"><div class="lbl big new">Next Netcode NW IG+</div></div><div class="v">The newest build has 25 new features and about 200 bug fixes and improvements in 341 commits. Tested it in 32 builds on the TDM, iCTF, saCTF, CTF NW and FFA servers.</div></div>
+<div class="who"><div class="k"><div class="lbl big new">Next Netcode NW IG+</div></div><div class="v">The newest build has 25 new features and about 200 bug fixes and improvements in 411 commits. Tested it in 38 builds on the TDM, iCTF, saCTF, CTF NW and FFA servers.</div></div>
 </div>
 </header>
 
@@ -214,7 +214,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="st"><div>Moves play evenly, a little later.</div></div>
 <div class="leg"><div><i class="r"></i>On their own screen</div><div><i class="d new"></i>On your screen</div></div>
 </div>
-<p>Adaptive Buffering queues the moves of that player and plays them at the pace the player made them. Only that player gets extra delay, up to 40 ms by default. It shows in their scoreboard ping. A move later than that still shows as a jump. The delay goes away right after their ping is stable again. A player with a stable ping is not queued.</p>
+<p>Adaptive Buffering queues the moves of that player and plays them at the pace the player made them. Only that player gets extra delay, up to 40 ms by default. It shows in their scoreboard ping. Without Tick Interpolation a move later than that still shows as a jump. The delay goes away right after their ping is stable again. A player with a stable ping is not queued.</p>
 </div>
 </div>
 <div class="why"><div class="pill">Improvement for you</div><p>That player runs evenly on your screen and you can aim at them. With stable pings nothing changes.</p></div>
@@ -239,7 +239,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="st"><div>Drawn between two real updates.</div></div>
 <div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d new"></i>Where your game draws them</div><div><i class="m"></i>Where the player changes direction</div></div>
 </div>
-<p>Tick Interpolation draws every other player between two real server updates, a little in the past. Only when a player's updates are late your game moves them on at their last speed for a moment. If the updates stay away they stand still. If your own connection lags for a moment, you see the other players where they are again as soon as updates arrive. Body, animation and crouch come from the same moment. A player on a moving lift is drawn standing on it. Your shot tells the server which moment you saw, and the server tests the players, shock balls and discs there.</p>
+<p>Tick Interpolation draws every other player between two real server updates, a little in the past. When a player lags they keep moving the way they were headed. They land, ride lifts and take kickers and jump pads on your screen too. If the lag goes on they stand still. When their moves arrive they end up where they really are. If your own connection lags for a moment, you see the other players where they are again as soon as updates arrive. Body, animation and crouch come from the same moment. A player on a moving lift is drawn standing on it. Your shot tells the server which moment you saw, and the server tests the players, shock balls and discs there.</p>
 </div>
 </div>
 <div class="why"><div class="pill">Improvement for you</div><p>You see where a player really ran while their updates arrive. Your shot counts where your screen showed them.</p></div>
@@ -359,6 +359,11 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <h2>A player who respawns blends out of the pose they died in</h2>
 <p>When another player respawns, the base game blends them into standing from the last pose it drew before they died. For about a tenth of a second, the body at the spawn sits in a dodge, a flip or a crouch.</p>
 <p>IG+ draws a respawned player standing at once.</p>
+</div>
+<div class="cell t">
+<h2>Legs twist when a player gets launched</h2>
+<p>A kicker, jump pad, hammer jump or rocket jump sends a player on a long flight. In the base game their legs slowly turn into a sideways crouch step and look twisted under the body.</p>
+<p>IG+ keeps the jump pose until they land. A long drop off a high ledge keeps it too.</p>
 </div>
 <div class="cell t">
 <h2>Good to know</h2>
@@ -529,6 +534,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </div>
 <div class="card"><div class="fix">
 <div class="cell"><h4>Hits and hitboxes</h4><ul>
+<li>Shots from the sniper rifle and shock rifle leave where your crosshair was on your screen on the exact frame you clicked. Before, a shot used one more frame of your mouse movement than your screen showed.</li>
 <li>Crouching now protects your head from shots fired from above as it does on LAN.</li>
 <li>A player walking up stairs keeps their full head hitbox.</li>
 <li>Standing up from a crouch gives your full hitbox back in 0.1 seconds instead of about 0.3.</li>
@@ -550,6 +556,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li>A beam that touches the edge of your ball shows the combo at once.</li>
 <li>You no longer see two combo explosions for one combo.</li>
 <li>No more combo ring that does nothing after your ball already hit an enemy. The server waits a moment for your shot.</li>
+<li>A player who translocates into your shock combo now takes the damage when the teleportation happens at the same time as the combo explosion.</li>
 <li>Other players no longer see your rifle keep playing its fire animation after one shot.</li>
 </ul></div>
 <div class="cell"><h4>Pulse gun</h4><ul>
@@ -566,10 +573,12 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li>Flak chunks from a player with ping no longer lose damage too early.</li>
 <li>Your own flak slug, bio gel and charged glob fly the same arc on your screen as on the server.</li>
 <li>With fewer than six rockets left, grenades no longer show early and one short.</li>
+<li>A locked rocket no longer explodes in the air where a shock ball or translocator disc was a moment earlier.</li>
 </ul></div>
 <div class="cell"><h4>Weapons and switching</h4><ul>
 <li>The Impact Hammer no longer goes off by itself after a fast switch to it.</li>
 <li>Predicted Switching: a switch right after a pickup no longer leaves you on the wrong weapon.</li>
+<li>Predicted Switching: the mouse wheel no longer skips past a weapon you just picked up.</li>
 <li>A bind that ends in switchtobestweapon now switches straight to your best weapon. Before, a bind like <code>switchweapon 8 | switchtobestweapon</code> brought up the flak cannon first. With your best weapon in hand it now keeps that weapon as the base game does.</li>
 <li>A weapon handed to you as you join fires without selecting it again.</li>
 <li>You can't pick up your own thrown weapon until it has landed and 1.5 seconds have passed. Other players can grab it at any time.</li>
@@ -587,11 +596,15 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="cell"><h4>Match start and server</h4><ul>
 <li>You get one translocator and one Enforcer at match start. Before, the first life after warm-up gave two of each.</li>
 <li>The spawn light and sound show only where a player spawns.</li>
+<li>First blood is announced again on servers without tournament mode or warmup.</li>
+<li>Some map pickups no longer disappear when warmup ends.</li>
 <li>A team message that ends in a single % no longer crashes the server. "hp 100%" was enough.</li>
 </ul></div>
 <div class="cell"><h4>HUD and menus</h4><ul>
 <li>After a death the ammo, weapon bar, armor and boots clear at the same moment as your health.</li>
 <li>Spectators see how many jump boot charges the player has left.</li>
+<li>When you spectate a player you hear their hit sounds.</li>
+<li>When you spectate a player your view follows their aim on time at any frame rate. Before, the view trailed behind their aim.</li>
 <li>The frame rate no longer drops while the Client tab of the settings menu is open.</li>
 <li>The menu grays out settings a server forces while you play. They no longer stay in your settings after you leave.</li>
 <li>The menu grays out a box that another setting decides and names that setting.</li>
@@ -606,6 +619,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="cell"><h4>Demos</h4><ul>
 <li>Server demos record what every player saw. Follow a player to see their aim, their messages and their announcer.</li>
 <li>Client demos show your projectiles and combos as your screen showed them.</li>
+<li><code>DemoStart</code> works again after you stop a demo on the same map and the new demo gets its own file.</li>
 <li>Server and client demos both play back with the IG+ HUD, showing the match timer and the boots counter.</li>
 <li>469f: players are no longer invisible in a demo opened from the udemo demo manager.</li>
 </ul></div>
