@@ -58,7 +58,7 @@ p .tag,li .tag{display:inline-block}
 .why p{color:#f0eee8;flex:1 1 300px}
 .cap{font-size:13px;line-height:19px;color:#8e8d87}
 /* track animations */
-.trk{position:relative;height:48px;margin:0 16px}
+.trk{position:relative;container-type:size;height:48px;margin:0 16px}
 .trk .ln{position:absolute;left:0;right:0;top:50%;height:1px;background:#2a2a28}
 .trk .mk{position:absolute;top:50%;width:1px;height:20px;margin-top:-10px;background:#f0eee8}
 .ring{position:absolute;top:50%;left:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid #8e8d87}
@@ -72,18 +72,18 @@ p .tag,li .tag{display:inline-block}
 .leg .r{width:12px;height:12px;border:1.5px solid #8e8d87}
 .leg .d{width:10px;height:10px;background:#f0eee8}.leg .d.new{background:#edc54a}
 .leg .m{width:1px;height:12px;margin:0 5px;background:#f0eee8;border-radius:0}
-@keyframes ig-even{0%{left:0%}50%{left:100%}100%{left:0%}}
-@keyframes ig-burst{0%{left:0%}7%{left:14%}16%{left:14%}16.01%{left:32%}25%{left:50%}35%{left:50%}35.01%{left:70%}50%{left:100%}57%{left:86%}66%{left:86%}66.01%{left:68%}75%{left:50%}85%{left:50%}85.01%{left:30%}100%{left:0%}}
+@keyframes ig-even{0%{translate:0cqw 0}50%{translate:100cqw 0}100%{translate:0cqw 0}}
+@keyframes ig-burst{0%{translate:0cqw 0}7%{translate:14cqw 0}16%{translate:14cqw 0}16.01%{translate:32cqw 0}25%{translate:50cqw 0}35%{translate:50cqw 0}35.01%{translate:70cqw 0}50%{translate:100cqw 0}57%{translate:86cqw 0}66%{translate:86cqw 0}66.01%{translate:68cqw 0}75%{translate:50cqw 0}85%{translate:50cqw 0}85.01%{translate:30cqw 0}100%{translate:0cqw 0}}
 @keyframes ig-s-move{0%{visibility:visible}7%{visibility:hidden}21%{visibility:visible}25%{visibility:hidden}40%{visibility:visible}57%{visibility:hidden}71%{visibility:visible}75%{visibility:hidden}90%{visibility:visible}100%{visibility:visible}}
 @keyframes ig-s-stall{0%{visibility:hidden}7%{visibility:visible}16%{visibility:hidden}25%{visibility:visible}35%{visibility:hidden}57%{visibility:visible}66%{visibility:hidden}75%{visibility:visible}85%{visibility:hidden}100%{visibility:hidden}}
 @keyframes ig-s-jump{0%{visibility:hidden}16%{visibility:visible}21%{visibility:hidden}35%{visibility:visible}40%{visibility:hidden}66%{visibility:visible}71%{visibility:hidden}85%{visibility:visible}90%{visibility:hidden}100%{visibility:hidden}}
-@keyframes ig-true{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}14%{left:8%;top:70%}44%{left:38%;top:70%}56%{left:50%;top:25%}88%{left:82%;top:25%;opacity:1}94%{left:88%;top:25%;opacity:0}100%{left:88%;top:25%;opacity:0}}
-@keyframes ig-guess{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}18%{left:8%;top:70%}48%{left:38%;top:70%}55%{left:45%;top:70%}58%{left:48%;top:32.5%}60%{left:50%;top:25%}88%{left:78%;top:25%;opacity:1}94%{left:84%;top:25%;opacity:0}100%{left:84%;top:25%;opacity:0}}
-@keyframes ig-drawn{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}18%{left:8%;top:70%}48%{left:38%;top:70%}60%{left:50%;top:25%}88%{left:78%;top:25%;opacity:1}94%{left:84%;top:25%;opacity:0}100%{left:84%;top:25%;opacity:0}}
-@keyframes ig-ds{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}56%{left:73%;top:75%}59%{left:79%;top:50%}63%{left:87%;top:50%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
-@keyframes ig-dc{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:34%;top:44%}22.01%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}40%{left:41%;top:75%}40.01%{left:49%;top:75%}56%{left:73%;top:75%}59%{left:79%;top:50%}63%{left:87%;top:50%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
-@keyframes ig-dns{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}36%{left:43%;top:75%}39%{left:49%;top:50%}43%{left:57%;top:50%}46%{left:63%;top:75%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
-@keyframes ig-dnc{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:34%;top:44%}22.01%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}36%{left:43%;top:75%}39%{left:49%;top:50%}43%{left:57%;top:50%}46%{left:63%;top:75%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
+@keyframes ig-true{0%{translate:8cqw 20cqh;opacity:0}4%{translate:8cqw 20cqh;opacity:1}14%{translate:8cqw 20cqh}44%{translate:38cqw 20cqh}56%{translate:50cqw -25cqh}88%{translate:82cqw -25cqh;opacity:1}94%{translate:88cqw -25cqh;opacity:0}100%{translate:88cqw -25cqh;opacity:0}}
+@keyframes ig-guess{0%{translate:8cqw 20cqh;opacity:0}4%{translate:8cqw 20cqh;opacity:1}18%{translate:8cqw 20cqh}48%{translate:38cqw 20cqh}55%{translate:45cqw 20cqh}58%{translate:48cqw -17.5cqh}60%{translate:50cqw -25cqh}88%{translate:78cqw -25cqh;opacity:1}94%{translate:84cqw -25cqh;opacity:0}100%{translate:84cqw -25cqh;opacity:0}}
+@keyframes ig-drawn{0%{translate:8cqw 20cqh;opacity:0}4%{translate:8cqw 20cqh;opacity:1}18%{translate:8cqw 20cqh}48%{translate:38cqw 20cqh}60%{translate:50cqw -25cqh}88%{translate:78cqw -25cqh;opacity:1}94%{translate:84cqw -25cqh;opacity:0}100%{translate:84cqw -25cqh;opacity:0}}
+@keyframes ig-ds{0%{translate:6cqw 25cqh;opacity:0}4%{translate:6cqw 25cqh;opacity:1}16%{translate:24cqw 25cqh}22%{translate:29cqw 2cqh}26%{translate:33cqw -3cqh}30%{translate:37cqw 6cqh}34%{translate:40cqw 25cqh}56%{translate:73cqw 25cqh}59%{translate:79cqw 0cqh}63%{translate:87cqw 0cqh}66%{translate:93cqw 25cqh}88%{translate:93cqw 25cqh;opacity:1}94%{translate:93cqw 25cqh;opacity:0}100%{translate:93cqw 25cqh;opacity:0}}
+@keyframes ig-dc{0%{translate:6cqw 25cqh;opacity:0}4%{translate:6cqw 25cqh;opacity:1}16%{translate:24cqw 25cqh}22%{translate:34cqw -6cqh}22.01%{translate:29cqw 2cqh}26%{translate:33cqw -3cqh}30%{translate:37cqw 6cqh}34%{translate:40cqw 25cqh}40%{translate:41cqw 25cqh}40.01%{translate:49cqw 25cqh}56%{translate:73cqw 25cqh}59%{translate:79cqw 0cqh}63%{translate:87cqw 0cqh}66%{translate:93cqw 25cqh}88%{translate:93cqw 25cqh;opacity:1}94%{translate:93cqw 25cqh;opacity:0}100%{translate:93cqw 25cqh;opacity:0}}
+@keyframes ig-dns{0%{translate:6cqw 25cqh;opacity:0}4%{translate:6cqw 25cqh;opacity:1}16%{translate:24cqw 25cqh}22%{translate:29cqw 2cqh}26%{translate:33cqw -3cqh}30%{translate:37cqw 6cqh}34%{translate:40cqw 25cqh}36%{translate:43cqw 25cqh}39%{translate:49cqw 0cqh}43%{translate:57cqw 0cqh}46%{translate:63cqw 25cqh}66%{translate:93cqw 25cqh}88%{translate:93cqw 25cqh;opacity:1}94%{translate:93cqw 25cqh;opacity:0}100%{translate:93cqw 25cqh;opacity:0}}
+@keyframes ig-dnc{0%{translate:6cqw 25cqh;opacity:0}4%{translate:6cqw 25cqh;opacity:1}16%{translate:24cqw 25cqh}22%{translate:34cqw -6cqh}22.01%{translate:29cqw 2cqh}26%{translate:33cqw -3cqh}30%{translate:37cqw 6cqh}34%{translate:40cqw 25cqh}36%{translate:43cqw 25cqh}39%{translate:49cqw 0cqh}43%{translate:57cqw 0cqh}46%{translate:63cqw 25cqh}66%{translate:93cqw 25cqh}88%{translate:93cqw 25cqh;opacity:1}94%{translate:93cqw 25cqh;opacity:0}100%{translate:93cqw 25cqh;opacity:0}}
 @keyframes ig-h1{0%{visibility:visible}16%{visibility:hidden}100%{visibility:hidden}}
 @keyframes ig-h2{0%{visibility:hidden}16%{visibility:visible}34%{visibility:hidden}100%{visibility:hidden}}
 @keyframes ig-h3{0%{visibility:hidden}34%{visibility:visible}56%{visibility:hidden}100%{visibility:hidden}}
@@ -93,8 +93,8 @@ p .tag,li .tag{display:inline-block}
 @keyframes ig-g2{0%{visibility:hidden}48%{visibility:visible}58%{visibility:hidden}100%{visibility:hidden}}
 @keyframes ig-g3{0%{visibility:hidden}58%{visibility:visible}100%{visibility:visible}}
 /* projectile: the server has it at 35% from the start; Current draws it there, Next draws it from the gun */
-@keyframes ig-pop{0%{left:35%;opacity:0}4%{left:35%;opacity:0}4.01%{left:35%;opacity:1}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
-@keyframes ig-glide{0%{left:0%;opacity:0}4%{left:0%;opacity:0}4.01%{left:0%;opacity:1}20%{left:48.7%}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
+@keyframes ig-pop{0%{translate:35cqw 0;opacity:0}4%{translate:35cqw 0;opacity:0}4.01%{translate:35cqw 0;opacity:1}80%{translate:100cqw 0;opacity:1}80.01%{opacity:0}100%{translate:100cqw 0;opacity:0}}
+@keyframes ig-glide{0%{translate:0cqw 0;opacity:0}4%{translate:0cqw 0;opacity:0}4.01%{translate:0cqw 0;opacity:1}20%{translate:48.7cqw 0}80%{translate:100cqw 0;opacity:1}80.01%{opacity:0}100%{translate:100cqw 0;opacity:0}}
 @media (prefers-reduced-motion: reduce){.a{animation:none !important}}
 /* checklists and chips */
 .chk{display:flex;flex-direction:column}
@@ -204,7 +204,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="card"><div class="grid">
 <div class="cell"><div class="lbl cur">Current NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot stands still and then jumps to catch up with the ring"><div class="ln"></div><div class="ring a" style="animation:ig-even 8s linear infinite"></div><div class="dot a" style="animation:ig-burst 8s linear infinite"></div></div>
+<div class="trk" role="img" aria-label="The dot stands still and then jumps to catch up with the ring"><div class="ln"></div><div class="ring a" style="will-change:translate,opacity;animation:ig-even 8s linear infinite"></div><div class="dot a" style="will-change:translate,opacity;animation:ig-burst 8s linear infinite"></div></div>
 <div class="st"><div class="a" style="animation:ig-s-move 8s step-end infinite">Packets on time. The player moves.</div><div class="a" style="visibility:hidden;animation:ig-s-stall 8s step-end infinite">Packets late. The player stands still.</div><div class="a" style="visibility:hidden;animation:ig-s-jump 8s step-end infinite">Packets arrive at once. A jump.</div></div>
 <div class="leg"><div><i class="r"></i>On their own screen</div><div><i class="d"></i>On your screen</div></div>
 </div>
@@ -212,7 +212,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </div>
 <div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot follows the ring at an even pace, a little behind"><div class="ln"></div><div class="ring a" style="animation:ig-even 8s linear infinite"></div><div class="dot new a" style="animation:ig-even 8s linear .25s infinite"></div></div>
+<div class="trk" role="img" aria-label="The dot follows the ring at an even pace, a little behind"><div class="ln"></div><div class="ring a" style="will-change:translate,opacity;animation:ig-even 8s linear infinite"></div><div class="dot new a" style="will-change:translate,opacity;animation:ig-even 8s linear .25s infinite"></div></div>
 <div class="st"><div>Moves play evenly, a little later.</div></div>
 <div class="leg"><div><i class="r"></i>On their own screen</div><div><i class="d new"></i>On your screen</div></div>
 </div>
@@ -229,7 +229,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="card"><div class="grid">
 <div class="cell"><div class="lbl cur">Current NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot runs straight on past the change of direction and is then pulled back" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot a" style="animation:ig-guess 7s linear infinite"></div></div>
+<div class="trk" role="img" aria-label="The dot runs straight on past the change of direction and is then pulled back" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="will-change:translate,opacity;animation:ig-true 7s linear infinite"></div><div class="dot a" style="will-change:translate,opacity;animation:ig-guess 7s linear infinite"></div></div>
 <div class="st"><div class="a" style="animation:ig-g1 7s step-end infinite">The player runs.</div><div class="a" style="visibility:hidden;animation:ig-g2 7s step-end infinite">A change of direction. The guess runs on.</div><div class="a" style="visibility:hidden;animation:ig-g3 7s step-end infinite">Update arrives. A pull back.</div></div>
 <div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d"></i>Where your game draws them</div><div><i class="m"></i>Where the player changes direction</div></div>
 </div>
@@ -237,7 +237,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </div>
 <div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot follows the ring through the change of direction" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot new a" style="animation:ig-drawn 7s linear infinite"></div></div>
+<div class="trk" role="img" aria-label="The dot follows the ring through the change of direction" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="will-change:translate,opacity;animation:ig-true 7s linear infinite"></div><div class="dot new a" style="will-change:translate,opacity;animation:ig-drawn 7s linear infinite"></div></div>
 <div class="st"><div>Drawn between two real updates.</div></div>
 <div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d new"></i>Where your game draws them</div><div><i class="m"></i>Where the player changes direction</div></div>
 </div>
@@ -284,7 +284,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="card"><div class="grid">
 <div class="cell"><div class="lbl cur">Current NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot appears out in front of the gun and flies on with the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="animation:ig-pop 6s linear infinite"></div><div class="dot a" style="animation:ig-pop 6s linear infinite"></div></div>
+<div class="trk" role="img" aria-label="The dot appears out in front of the gun and flies on with the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="will-change:translate,opacity;animation:ig-pop 6s linear infinite"></div><div class="dot a" style="will-change:translate,opacity;animation:ig-pop 6s linear infinite"></div></div>
 <div class="st"><div>It appears out in front of the gun.</div></div>
 <div class="leg"><div><i class="r"></i>Where the server has it</div><div><i class="d"></i>Where your game draws it</div><div><i class="m"></i>The gun</div></div>
 </div>
@@ -292,7 +292,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </div>
 <div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot leaves the gun, moves faster and joins the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="animation:ig-pop 6s linear infinite"></div><div class="dot new a" style="animation:ig-glide 6s linear infinite"></div></div>
+<div class="trk" role="img" aria-label="The dot leaves the gun, moves faster and joins the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="will-change:translate,opacity;animation:ig-pop 6s linear infinite"></div><div class="dot new a" style="will-change:translate,opacity;animation:ig-glide 6s linear infinite"></div></div>
 <div class="st"><div>It leaves the gun and catches up.</div></div>
 <div class="leg"><div><i class="r"></i>Where the server has it</div><div><i class="d new"></i>Where your game draws it</div><div><i class="m"></i>The gun</div></div>
 </div>
@@ -488,7 +488,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="card"><div class="grid">
 <div class="cell"><div class="lbl cur">Current NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="After the hit the dot slows at the landing, snaps to the ring and dodges late" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,75 100,75" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:24%;top:75%"></div><div class="ring a" style="animation:ig-ds 8s linear infinite"></div><div class="dot a" style="animation:ig-dc 8s linear infinite"></div></div>
+<div class="trk" role="img" aria-label="After the hit the dot slows at the landing, snaps to the ring and dodges late" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,75 100,75" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:24%;top:75%"></div><div class="ring a" style="will-change:translate,opacity;animation:ig-ds 8s linear infinite"></div><div class="dot a" style="will-change:translate,opacity;animation:ig-dc 8s linear infinite"></div></div>
 <div class="st"><div class="a" style="animation:ig-h1 8s step-end infinite">You run and press dodge.</div><div class="a" style="visibility:hidden;animation:ig-h2 8s step-end infinite">A shot hits you. Dodge refused.</div><div class="a" style="visibility:hidden;animation:ig-h3 8s step-end infinite">Landing snaps. Dodge key waits.</div><div class="a" style="visibility:hidden;animation:ig-h4 8s step-end infinite">The dodge comes late.</div></div>
 <div class="leg"><div><i class="r"></i>Where the server has you</div><div><i class="d"></i>Where your screen has you</div><div><i class="m"></i>Where the shot hits you</div></div>
 </div>
@@ -496,7 +496,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </div>
 <div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="After the hit the dot lands with the ring and dodges at once" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,75 100,75" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:24%;top:75%"></div><div class="ring a" style="animation:ig-dns 8s linear infinite"></div><div class="dot new a" style="animation:ig-dnc 8s linear infinite"></div></div>
+<div class="trk" role="img" aria-label="After the hit the dot lands with the ring and dodges at once" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,75 100,75" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:24%;top:75%"></div><div class="ring a" style="will-change:translate,opacity;animation:ig-dns 8s linear infinite"></div><div class="dot new a" style="will-change:translate,opacity;animation:ig-dnc 8s linear infinite"></div></div>
 <div class="st"><div class="a" style="animation:ig-h1 8s step-end infinite">You run and press dodge.</div><div class="a" style="visibility:hidden;animation:ig-h2 8s step-end infinite">A shot hits you. Dodge refused.</div><div class="a" style="visibility:hidden;animation:ig-h5 8s step-end infinite">Landing matches. You dodge at once.</div></div>
 <div class="leg"><div><i class="r"></i>Where the server has you</div><div><i class="d new"></i>Where your screen has you</div><div><i class="m"></i>Where the shot hits you</div></div>
 </div>
