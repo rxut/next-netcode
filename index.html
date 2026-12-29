@@ -63,8 +63,8 @@ h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;le
 .ring{position:absolute;top:50%;left:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid #8e8d87}
 .dot{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#f0eee8}
 .dot.new{background:#edc54a}
-.st{position:relative;height:20px;font-size:13px;line-height:20px;font-weight:500}
-.st div{position:absolute;left:0;top:0;white-space:nowrap}
+.st{display:grid;min-height:20px;font-size:13px;line-height:20px;font-weight:500}
+.st div{grid-area:1/1;min-width:0}
 .leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;line-height:19px;color:#8e8d87}
 .leg div{display:flex;align-items:center;gap:8px}
 .leg i{flex:none;border-radius:50%}
