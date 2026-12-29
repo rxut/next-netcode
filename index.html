@@ -50,7 +50,7 @@ section.pt{display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px}
 .pt-h .n{font:13px/clamp(27px,6.8vw,34px) "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;flex:none}
 .pt-h div{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
 h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;letter-spacing:-0.02em;text-wrap:balance}
-.tag{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:1px 10px;border-radius:999px;border:1px solid #2a2a28;color:#8e8d87}
+.tag{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:12px;border:1px solid #2a2a28;color:#8e8d87}
 .tag.srv{border-color:#f0eee8;color:#f0eee8}
 .why{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:22px clamp(20px,5vw,28px);background:#131312}
 .pill{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:999px;background:#edc54a;color:#0d0d0c;flex:none}
@@ -164,7 +164,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li><span>05</span><a href="#p5">A telefrag counts when your screen shows you landing on them.</a></li>
 <li><span>06</span><a href="#p6">Player models no longer fold, freeze or land flat.</a></li>
 <li><span>07</span><a href="#p7">Weapons fire at the same rate at every frame rate.</a></li>
-<li><span>08</span><a href="#p8">The player who clicked first wins the trade.</a></li>
+<li><span>08</span><a href="#p8">The player who clicked first wins a sniper trade.</a></li>
 <li><span>09</span><a href="#p9">Crosshair Factory 2.0 keeps 16 crosshairs with shapes.</a></li>
 <li><span>10</span><a href="#p10">Kickers and jump pads no longer pull you back down.</a></li>
 <li><span>11</span><a href="#p11">A hit as you dodge no longer delays your next dodge.</a></li>
@@ -187,7 +187,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <tr><th scope="row">Strafe changes and forward flips</th><td data-l="Current NW IG+">Legs fold and flips land flat</td><td data-l="Next Netcode NW IG+">New in-between frames and flips finish</td></tr>
 <tr><th scope="row">Fire rate at a low frame rate</th><td data-l="Current NW IG+">Can be slower</td><td data-l="Next Netcode NW IG+">The same at every frame rate</td></tr>
 <tr><th scope="row">Crosshairs in the Crosshair Factory</th><td data-l="Current NW IG+">One crosshair with 10 layers</td><td data-l="Next Netcode NW IG+">16 crosshairs with 32 layers and shapes</td></tr>
-<tr><th scope="row">Two shots in the same server tick</th><td data-l="Current NW IG+">Run in the order the packets arrive</td><td data-l="Next Netcode NW IG+">Run in the order the players fired</td></tr>
+<tr><th scope="row">Two sniper shots in the same server tick</th><td data-l="Current NW IG+">Run in the order the packets arrive</td><td data-l="Next Netcode NW IG+">Run in the order the players fired</td></tr>
 <tr><th scope="row">Kickers and jump pads</th><td data-l="Current NW IG+">An edge launch can pull you back down</td><td data-l="Next Netcode NW IG+">Launches your screen showed stay launched</td></tr>
 <tr><th scope="row">A hit in the moment you dodge</th><td data-l="Current NW IG+">The landing snaps and the next dodge comes late</td><td data-l="Next Netcode NW IG+">The landing matches and you can dodge at once</td></tr>
 <tr><th scope="row">A shot right after you run into a player</th><td data-l="Current NW IG+">Can miss on the server</td><td data-l="Next Netcode NW IG+">Counts as your screen shows it</td></tr>
@@ -286,7 +286,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="st"><div>It appears out in front of the gun.</div></div>
 <div class="leg"><div><i class="r"></i>Where the server has it</div><div><i class="d"></i>Where your game draws it</div><div><i class="m"></i>The gun</div></div>
 </div>
-<p>The server flies a new projectile ahead by the ping of the shooter before it sends it to you. At 200 ping a rocket appeared about 100 units in front of the gun and a flak chunk about 260. A chunk could hit you before you ever saw it.</p>
+<p>The server flies a new projectile ahead by half the ping of the shooter before it sends it to you. At 200 ping a rocket appeared about 100 units in front of the gun and a flak chunk about 260. A chunk could hit you before you ever saw it.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
@@ -407,7 +407,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </section>
 
 <section id="p8" class="pt">
-<div class="pt-h"><div class="n">08</div><div><h3>You both click at almost the same moment</h3><span class="tag srv">Server setting: Fire Time Order</span></div></div>
+<div class="pt-h"><div class="n">08</div><div><h3>You both click at almost the same moment</h3><span class="tag srv">Server setting: Fire Time Order, off by default</span></div></div>
 <div class="card"><div class="grid">
 <div class="cell"><div class="lbl cur">Current NW IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
@@ -421,7 +421,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="cap">One server tick. A clicked first. B has the lower ping and arrived first.</div>
 <div class="chips"><div class="chip">A runs first</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end new">A gets the frag</div></div>
 </div>
-<p>Fire Time Order runs the shots of one server tick in the order the players fired them. It adds no delay.</p>
+<p>Fire Time Order runs the shots of one server tick in the order the players fired them. It adds no delay. With normal weapons it covers the sniper rifle.</p>
 </div>
 </div>
 <div class="why"><div class="pill">Improvement for you</div><p>When both packets reach the server in the same tick the player who clicked first wins. That takes similar pings and two clicks a few ms apart. It is a small gain.</p></div>

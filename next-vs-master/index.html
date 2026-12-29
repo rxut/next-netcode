@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next Netcode IG+ vs Master IG+</title>
+<meta name="description" content="What Next Netcode changes and fixes for Normal Weapons compared with the IG+ version before it.">
+<meta property="og:title" content="Next Netcode IG+ vs Master IG+">
+<meta property="og:description" content="What Next Netcode changes and fixes for Normal Weapons compared with the IG+ version before it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rxut.github.io/next-netcode/next-vs-master/">
+<meta property="og:image" content="https://rxut.github.io/next-netcode/next-vs-master/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0d0c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d0d0c'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%23edc54a'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d0d0c;color:#f0eee8;font-family:Geist,Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:#8e8d87;text-underline-offset:3px}a:hover{color:#fff}
+.w{max-width:1040px;margin:0 auto;padding:clamp(56px,9vw,96px) clamp(20px,5vw,32px) clamp(72px,10vw,120px);display:flex;flex-direction:column;gap:88px}
+.mono{font-family:"Geist Mono",ui-monospace,Menlo,monospace}
+h1{margin:0;font-weight:600;font-size:clamp(2.5rem,5.6vw,4.25rem);line-height:1.02;letter-spacing:-0.035em;text-wrap:balance}
+.y{color:#edc54a}.g{color:#8e8d87}
+.who{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px}
+.who .k{flex:none;width:200px}
+.who .v{flex:1 1 280px;font-size:1.2rem;line-height:1.5;text-wrap:pretty}
+.who .v small{display:block;font:500 13px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;letter-spacing:.02em}
+.lbl{display:flex;align-items:center;gap:8px;font:500 12px/1.5 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em}
+.lbl::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.lbl.big{font-size:13px;gap:9px}.lbl.big::before{width:9px;height:9px}
+.cur{color:#f0eee8}.new{color:#edc54a}
+.note{margin:0;font-size:15px;line-height:24px;color:#8e8d87}
+.card{display:flex;flex-direction:column;gap:1px;background:#2a2a28;border:1px solid #2a2a28;border-radius:16px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:1px;background:#2a2a28}
+.cell{display:flex;flex-direction:column;gap:22px;padding:clamp(20px,5vw,28px);background:#131312;min-width:0}
+.cell.t{gap:14px}
+h2{margin:0;font-weight:600;font-size:20px;line-height:28px;letter-spacing:-0.01em}
+h2.sec{font:500 13px/20px "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em;color:#8e8d87}
+p{margin:0;font-size:16px;line-height:26px;text-wrap:pretty;color:#cfcdc6}
+ul{margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:8px}
+li{font-size:16px;line-height:26px;color:#cfcdc6;text-wrap:pretty}
+ul.num{padding:0;list-style:none}
+ul.num li{display:flex;gap:10px}
+ul.num li span{font:13px/26px "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;flex:none;width:22px}
+section.pt{display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px}
+.pt-h{display:flex;align-items:flex-start;gap:16px}
+.pt-h .n{font:13px/clamp(27px,6.8vw,34px) "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;flex:none}
+.pt-h div{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
+h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;letter-spacing:-0.02em;text-wrap:balance}
+.tag{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:12px;border:1px solid #2a2a28;color:#8e8d87}
+.tag.srv{border-color:#f0eee8;color:#f0eee8}
+.why{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:22px clamp(20px,5vw,28px);background:#131312}
+.pill{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:999px;background:#edc54a;color:#0d0d0c;flex:none}
+.why p{color:#f0eee8;flex:1 1 300px}
+.cap{font-size:13px;line-height:19px;color:#8e8d87}
+/* track animations */
+.trk{position:relative;height:48px;margin:0 16px}
+.trk .ln{position:absolute;left:0;right:0;top:50%;height:1px;background:#2a2a28}
+.trk .mk{position:absolute;top:50%;width:1px;height:20px;margin-top:-10px;background:#f0eee8}
+.ring{position:absolute;top:50%;left:0;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1.5px solid #8e8d87}
+.dot{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#f0eee8}
+.dot.new{background:#edc54a}
+.st{display:grid;min-height:20px;font-size:13px;line-height:20px;font-weight:500}
+.st div{grid-area:1/1;min-width:0}
+.leg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;line-height:19px;color:#8e8d87}
+.leg div{display:flex;align-items:center;gap:8px}
+.leg i{flex:none;border-radius:50%}
+.leg .r{width:12px;height:12px;border:1.5px solid #8e8d87}
+.leg .d{width:10px;height:10px;background:#f0eee8}.leg .d.new{background:#edc54a}
+.leg .m{width:1px;height:12px;margin:0 5px;background:#f0eee8;border-radius:0}
+@keyframes ig-even{0%{left:0%}50%{left:100%}100%{left:0%}}
+@keyframes ig-burst{0%{left:0%}7%{left:14%}16%{left:14%}16.01%{left:32%}25%{left:50%}35%{left:50%}35.01%{left:70%}50%{left:100%}57%{left:86%}66%{left:86%}66.01%{left:68%}75%{left:50%}85%{left:50%}85.01%{left:30%}100%{left:0%}}
+@keyframes ig-s-move{0%{visibility:visible}7%{visibility:hidden}21%{visibility:visible}25%{visibility:hidden}40%{visibility:visible}57%{visibility:hidden}71%{visibility:visible}75%{visibility:hidden}90%{visibility:visible}100%{visibility:visible}}
+@keyframes ig-s-stall{0%{visibility:hidden}7%{visibility:visible}16%{visibility:hidden}25%{visibility:visible}35%{visibility:hidden}57%{visibility:visible}66%{visibility:hidden}75%{visibility:visible}85%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-s-jump{0%{visibility:hidden}16%{visibility:visible}21%{visibility:hidden}35%{visibility:visible}40%{visibility:hidden}66%{visibility:visible}71%{visibility:hidden}85%{visibility:visible}90%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-true{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}14%{left:8%;top:70%}44%{left:38%;top:70%}56%{left:50%;top:25%}88%{left:82%;top:25%;opacity:1}94%{left:88%;top:25%;opacity:0}100%{left:88%;top:25%;opacity:0}}
+@keyframes ig-guess{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}18%{left:8%;top:70%}48%{left:38%;top:70%}55%{left:45%;top:70%}58%{left:48%;top:32.5%}60%{left:50%;top:25%}88%{left:78%;top:25%;opacity:1}94%{left:84%;top:25%;opacity:0}100%{left:84%;top:25%;opacity:0}}
+@keyframes ig-drawn{0%{left:8%;top:70%;opacity:0}4%{left:8%;top:70%;opacity:1}18%{left:8%;top:70%}48%{left:38%;top:70%}60%{left:50%;top:25%}88%{left:78%;top:25%;opacity:1}94%{left:84%;top:25%;opacity:0}100%{left:84%;top:25%;opacity:0}}
+@keyframes ig-ds{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}56%{left:73%;top:75%}59%{left:79%;top:50%}63%{left:87%;top:50%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
+@keyframes ig-dc{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:34%;top:44%}22.01%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}40%{left:41%;top:75%}40.01%{left:49%;top:75%}56%{left:73%;top:75%}59%{left:79%;top:50%}63%{left:87%;top:50%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
+@keyframes ig-dns{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}36%{left:43%;top:75%}39%{left:49%;top:50%}43%{left:57%;top:50%}46%{left:63%;top:75%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
+@keyframes ig-dnc{0%{left:6%;top:75%;opacity:0}4%{left:6%;top:75%;opacity:1}16%{left:24%;top:75%}22%{left:34%;top:44%}22.01%{left:29%;top:52%}26%{left:33%;top:47%}30%{left:37%;top:56%}34%{left:40%;top:75%}36%{left:43%;top:75%}39%{left:49%;top:50%}43%{left:57%;top:50%}46%{left:63%;top:75%}66%{left:93%;top:75%}88%{left:93%;top:75%;opacity:1}94%{left:93%;top:75%;opacity:0}100%{left:93%;top:75%;opacity:0}}
+@keyframes ig-h1{0%{visibility:visible}16%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-h2{0%{visibility:hidden}16%{visibility:visible}34%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-h3{0%{visibility:hidden}34%{visibility:visible}56%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-h4{0%{visibility:hidden}56%{visibility:visible}100%{visibility:visible}}
+@keyframes ig-h5{0%{visibility:hidden}34%{visibility:visible}100%{visibility:visible}}
+@keyframes ig-g1{0%{visibility:visible}48%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-g2{0%{visibility:hidden}48%{visibility:visible}58%{visibility:hidden}100%{visibility:hidden}}
+@keyframes ig-g3{0%{visibility:hidden}58%{visibility:visible}100%{visibility:visible}}
+/* projectile: the server has it at 35% from the start; Current draws it there, Next draws it from the gun */
+@keyframes ig-pop{0%{left:35%;opacity:0}4%{left:35%;opacity:0}4.01%{left:35%;opacity:1}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
+@keyframes ig-glide{0%{left:0%;opacity:0}4%{left:0%;opacity:0}4.01%{left:0%;opacity:1}20%{left:48.7%}80%{left:100%;opacity:1}80.01%{opacity:0}100%{left:100%;opacity:0}}
+/* bars, discs and blasts of the drawings on this page */
+.tl{position:relative;height:28px;margin:10px 0}
+.seg{position:absolute;top:0;bottom:0;border-radius:4px;border:1px solid #131312}
+.w8{background:repeating-linear-gradient(135deg,#2a2a28 0 4px,#131312 4px 8px)}
+.sw{background:#55544f}.go{background:#f0eee8}.go.new{background:#edc54a}
+.ph{position:absolute;top:-8px;bottom:-8px;left:0;width:2px;margin-left:-1px;background:#f0eee8;box-shadow:0 0 0 2px #131312}
+.disc{position:absolute;width:12px;height:6px;margin:-3px 0 0 -6px;border-radius:3px;background:#8e8d87}
+.boom{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid #f0eee8;opacity:0}
+.boom.big{width:68px;height:68px;margin:-34px 0 0 -34px}
+.beam{position:absolute;left:0;top:50%;width:50%;height:2px;margin-top:-1px;background:#f0eee8;opacity:0}
+ .leg .sq{width:14px;height:10px;border-radius:2px}.leg .sq.dc{height:6px;border-radius:3px;background:#8e8d87}
+/* compact layout */
+.w{gap:56px;padding-top:clamp(40px,7vw,72px)}
+.set{font:500 13px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;text-wrap:pretty}
+.set b{font-weight:500;color:#f0eee8}
+.pt-h div{gap:6px}.pt-h .set{display:block}.cell.t>video{margin-top:auto}.arow{padding:clamp(18px,4.5vw,24px)}
+.two{display:block;columns:2 380px;column-gap:48px}.two li{font-size:15px;line-height:23px;margin-bottom:8px;break-inside:avoid}
+section.pt{gap:16px}
+.cell{gap:16px;padding:clamp(18px,4.5vw,24px)}.why{padding:16px clamp(18px,4.5vw,24px)}
+p,li,td,summary{overflow-wrap:anywhere}
+.cell p,.more p{font-size:15px;line-height:24px}
+.read{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:8px 40px;list-style:none;padding:20px 0 0;border-top:1px solid #2a2a28}
+.read li{font-size:15px;line-height:24px;color:#8e8d87}
+.sum{min-width:0}.sum th,.sum td{padding:12px 20px;font-size:15px}.sum tbody th{color:#f0eee8}
+.sum tbody th a{display:flex;gap:12px;text-decoration:none}.sum tbody th a:hover span+span{text-decoration:underline;text-underline-offset:3px}
+.sum .no{font:13px/1.7 "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;flex:none}
+.sum td{color:#cfcdc6}.sum td:last-child{color:#edc54a}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:1px;background:#2a2a28}
+details{background:#131312}
+summary{display:flex;align-items:center;gap:12px;padding:15px clamp(18px,4.5vw,24px);cursor:pointer;font-weight:600;font-size:17px;line-height:26px;list-style:none}
+summary::-webkit-details-marker{display:none}summary:hover{background:#1a1a18}summary:focus-visible{outline:2px solid #edc54a;outline-offset:-2px}
+summary i{margin-left:auto;font:500 13px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87}
+summary svg{width:14px;height:14px;flex:none;fill:none;stroke:#8e8d87;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+details[open] summary svg{transform:rotate(90deg)}
+details ul{display:block;columns:2 400px;column-gap:48px;padding:2px clamp(18px,4.5vw,24px) 14px calc(clamp(18px,4.5vw,24px) + 18px)}
+details li{font-size:15px;line-height:23px;margin:0 0 8px;break-inside:avoid}
+@media (max-width:640px){.w{gap:48px}
+.sum thead{display:block}.sum thead tr{padding:12px 18px}.sum thead th:first-child{display:none}
+.sum tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;padding:12px 18px}
+.sum thead th,.sum tbody th,.sum td{padding:0;font-size:14px;line-height:21px;border:0;width:auto!important}.sum tbody th{grid-column:1/-1;font-weight:600;font-size:15px}
+.sum td::before{display:none}.why{gap:8px}}
+@keyframes v-ph{0%{left:0%}90%{left:100%}100%{left:100%}}
+@keyframes v-a1{0%{visibility:visible}14.4%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-a2{0%{visibility:hidden}14.4%{visibility:visible}64.8%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-a3{0%{visibility:hidden}64.8%{visibility:visible}100%{visibility:visible}}
+@keyframes v-b1{0%{visibility:visible}50.4%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-b2{0%{visibility:hidden}50.4%{visibility:visible}100%{visibility:visible}}
+@keyframes v-jm{0%{left:20%;top:82%;opacity:0}3%{left:20%;top:82%;opacity:1}28%{left:20%;top:82%}28.01%{left:28%;top:48%}36%{left:38%;top:24%}46%{left:50%;top:14%}56%{left:62%;top:24%}64%{left:72%;top:48%}71%{left:80%;top:82%}90%{left:80%;top:82%;opacity:1}94%{left:80%;top:82%;opacity:0}100%{left:80%;top:82%;opacity:0}}
+@keyframes v-em{0%{opacity:0;transform:scale(.2)}28%{opacity:0;transform:scale(.2)}28.01%{opacity:1;transform:scale(.3)}41%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes v-c1{0%{visibility:visible}12%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-c2{0%{visibility:hidden}12%{visibility:visible}28%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-c3{0%{visibility:hidden}28%{visibility:visible}100%{visibility:visible}}
+@keyframes v-jn{0%{left:20%;top:82%;opacity:0}3%{left:20%;top:82%;opacity:1}14%{left:20%;top:82%}21%{left:28%;top:48%}29%{left:38%;top:24%}39%{left:50%;top:14%}49%{left:62%;top:24%}57%{left:72%;top:48%}64%{left:80%;top:82%}90%{left:80%;top:82%;opacity:1}94%{left:80%;top:82%;opacity:0}100%{left:80%;top:82%;opacity:0}}
+@keyframes v-en{0%{opacity:0;transform:scale(.2)}14%{opacity:0;transform:scale(.2)}14.01%{opacity:1;transform:scale(.3)}27%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes v-d1{0%{visibility:visible}12%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-d2{0%{visibility:hidden}12%{visibility:visible}100%{visibility:visible}}
+@keyframes v-pm{0%{left:8%;top:60%;opacity:0}3%{left:8%;top:60%;opacity:1}66%{left:8%;top:60%}66.01%{left:86%;top:60%}90%{left:86%;top:60%;opacity:1}94%{left:86%;top:60%;opacity:0}100%{left:86%;top:60%;opacity:0}}
+@keyframes v-dm{0%{left:8%;top:60%;opacity:0}22%{left:8%;top:60%;opacity:0}22.01%{left:8%;top:60%;opacity:1}35%{left:46%;top:22%}48%{left:86%;top:60%}66%{left:86%;top:60%;opacity:1}66.01%{left:86%;top:60%;opacity:0}100%{left:86%;top:60%;opacity:0}}
+@keyframes v-f1{0%{visibility:visible}12%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-f2{0%{visibility:hidden}12%{visibility:visible}22%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-f3{0%{visibility:hidden}22%{visibility:visible}56%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-f4{0%{visibility:hidden}56%{visibility:visible}66%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-f5{0%{visibility:hidden}66%{visibility:visible}100%{visibility:visible}}
+@keyframes v-pn{0%{left:8%;top:60%;opacity:0}3%{left:8%;top:60%;opacity:1}56%{left:8%;top:60%}56.01%{left:86%;top:60%}90%{left:86%;top:60%;opacity:1}94%{left:86%;top:60%;opacity:0}100%{left:86%;top:60%;opacity:0}}
+@keyframes v-dn{0%{left:8%;top:60%;opacity:0}12%{left:8%;top:60%;opacity:0}12.01%{left:8%;top:60%;opacity:1}25%{left:46%;top:22%}38%{left:86%;top:60%}56%{left:86%;top:60%;opacity:1}56.01%{left:86%;top:60%;opacity:0}100%{left:86%;top:60%;opacity:0}}
+@keyframes v-g1{0%{visibility:visible}12%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-g2{0%{visibility:hidden}12%{visibility:visible}56%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-g3{0%{visibility:hidden}56%{visibility:visible}100%{visibility:visible}}
+@keyframes v-run{0%{left:4%;opacity:0}3%{left:4%;opacity:1}38%{left:50%}90%{left:50%;opacity:1}94%{left:50%;opacity:0}100%{left:50%;opacity:0}}
+@keyframes v-tst{0%{opacity:0}52%{opacity:0}52.01%{opacity:1}90%{opacity:1}94%{opacity:0}100%{opacity:0}}
+@keyframes v-h1{0%{visibility:visible}38%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-h2{0%{visibility:hidden}38%{visibility:visible}52%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-h3{0%{visibility:hidden}52%{visibility:visible}100%{visibility:visible}}
+@keyframes v-i1{0%{visibility:visible}38%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-i2{0%{visibility:hidden}38%{visibility:visible}52%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-i3{0%{visibility:hidden}52%{visibility:visible}100%{visibility:visible}}
+@keyframes v-beam{0%{opacity:0}40%{opacity:0}40.01%{opacity:1}50%{opacity:0}100%{opacity:0}}
+@keyframes v-bm{0%{left:0%;opacity:0}3%{left:0%;opacity:1}54%{left:67.5%;opacity:1}54.01%{left:67.5%;opacity:0}100%{left:67.5%;opacity:0}}
+@keyframes v-xm{0%{opacity:0;transform:scale(.2)}54%{opacity:0;transform:scale(.2)}54.01%{opacity:1;transform:scale(.3)}67%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes v-k1{0%{visibility:visible}40%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-k2{0%{visibility:hidden}40%{visibility:visible}54%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-k3{0%{visibility:hidden}54%{visibility:visible}100%{visibility:visible}}
+@keyframes v-bn{0%{left:0%;opacity:0}3%{left:0%;opacity:1}40%{left:50%;opacity:1}40.01%{left:50%;opacity:0}100%{left:50%;opacity:0}}
+@keyframes v-xn{0%{opacity:0;transform:scale(.2)}40%{opacity:0;transform:scale(.2)}40.01%{opacity:1;transform:scale(.3)}53%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+@keyframes v-l1{0%{visibility:visible}40%{visibility:hidden}100%{visibility:hidden}}
+@keyframes v-l2{0%{visibility:hidden}40%{visibility:visible}100%{visibility:visible}}
+@media (prefers-reduced-motion: reduce){.a{animation-play-state:paused !important;animation-delay:-3.45s !important}}
+/* checklists and chips */
+.chk{display:flex;flex-direction:column}
+.chk div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;font-size:14px;line-height:20px;border-bottom:1px solid #2a2a28}
+.chk div:last-child{border-bottom:0}
+.chk span{color:#cfcdc6}
+.chk b{display:flex;align-items:center;gap:6px;font:400 13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;flex:none}
+.chk svg{width:14px;height:14px;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.chip{padding:5px 10px;border:1px solid #2a2a28;border-radius:8px;font-size:14px;line-height:20px;color:#cfcdc6}
+.chip.end{border-color:#f0eee8;color:#f0eee8}.chip.end.new{border-color:#edc54a;color:#edc54a}
+.chips svg{width:14px;height:14px;flex:none;fill:none;stroke:#8e8d87;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+video{width:100%;display:block;border:1px solid #2a2a28;border-radius:10px;background:#000}
+/* table */
+.tbl{overflow-x:auto;background:#131312;border:1px solid #2a2a28;border-radius:16px}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:16px 20px;font-size:16px;line-height:1.45;vertical-align:top;border-bottom:1px solid #2a2a28;text-align:left}
+thead th{padding:14px 20px;font-weight:500}
+tbody th{font-weight:400;color:#8e8d87}
+tr:last-child th,tr:last-child td{border-bottom:0}
+@media (max-width:640px){
+table{min-width:0;display:block}thead{display:none}tbody{display:block}
+tr{display:block;padding:18px 20px;border-bottom:1px solid #2a2a28}tr:last-child{border-bottom:0}
+tbody th,td{display:block;padding:0;border:0}
+td::before{content:attr(data-l);display:block;margin-top:12px;font:500 11px/1.7 "Geist Mono",ui-monospace,Menlo,monospace;letter-spacing:.02em;color:#f0eee8}
+td:last-child::before{color:#edc54a}
+}
+.fix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:1px;background:#2a2a28}
+.fix .cell{gap:12px}
+.fix h4{margin:0;font-weight:600;font-size:18px;line-height:26px;letter-spacing:-0.01em}
+.fix li{font-size:15px;line-height:24px}
+.arow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:clamp(20px,5vw,28px);background:#131312}
+.atxt{display:flex;flex-direction:column;gap:12px}
+@media (max-width:760px){.arow{grid-template-columns:minmax(0,1fr);gap:16px}}
+.avid{display:flex;flex-direction:column;gap:16px}
+code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;background:#1c1c1b;padding:1px 5px;border-radius:4px}
+</style>
+</head>
+<body>
+<div class="w">
+<header style="display:flex;flex-direction:column;gap:24px">
+<h1><span class="y">Next Netcode IG+</span> <span class="g">vs</span> Master IG+</h1>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="who"><div class="k"><div class="lbl big cur">Master IG+</div></div><div class="v">The IG+ version that Normal Weapons servers ran before Next Netcode.</div></div>
+<div class="who"><div class="k"><div class="lbl big new">Next Netcode IG+</div></div><div class="v">The version on the servers now. It has 673 commits in 65 test builds since it split from Master IG+ in February 2026.</div></div>
+</div>
+<ul class="read">
+<li>This page is about Normal Weapons. Both sides have ping compensation on for every weapon but the translocator and use the default client settings. InstaGib has <a href="https://rxut.github.io/next-instagib/">its own page</a>.</li>
+<li>The moving drawings show how it works and are not game footage. Changes since October are on <a href="https://rxut.github.io/next-netcode/">this page</a>.</li>
+</ul>
+</header>
+
+<div class="tbl"><table class="sum">
+<thead><tr><th style="width:32%"></th><th style="width:32%"><div class="lbl cur">Master IG+</div></th><th><div class="lbl new">Next Netcode IG+</div></th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#s1"><span class="no">01</span><span>Weapon keys</span></a></th><td data-l="Master IG+">Switch starts a ping later</td><td data-l="Next Netcode IG+">Switch starts at once</td></tr>
+<tr><th scope="row"><a href="#s2"><span class="no">02</span><span>Rocket jumps</span></a></th><td data-l="Master IG+">Start late and snap</td><td data-l="Next Netcode IG+">Start at once</td></tr>
+<tr><th scope="row"><a href="#s3"><span class="no">03</span><span>Translocator</span></a></th><td data-l="Master IG+">Answers a ping later</td><td data-l="Next Netcode IG+">Answers when you press</td></tr>
+<tr><th scope="row"><a href="#s4"><span class="no">04</span><span>Telefrag on a runner</span></a></th><td data-l="Master IG+">You can land behind them</td><td data-l="Next Netcode IG+">Counts when your screen shows it</td></tr>
+<tr><th scope="row"><a href="#s5"><span class="no">05</span><span>Your shots</span></a></th><td data-l="Master IG+">Tested by your average ping</td><td data-l="Next Netcode IG+">Tested at the moment you saw</td></tr>
+<tr><th scope="row"><a href="#s6"><span class="no">06</span><span>Shock combos</span></a></th><td data-l="Master IG+">Show a ping later</td><td data-l="Next Netcode IG+">Show when your beam hits</td></tr>
+<tr><th scope="row"><a href="#s7"><span class="no">07</span><span>Unstable ping</span></a></th><td data-l="Master IG+">Players skip and snap back</td><td data-l="Next Netcode IG+">Players run evenly (off by default)</td></tr>
+<tr><th scope="row"><a href="#s8"><span class="no">08</span><span>Lifts</span></a></th><td data-l="Master IG+">Can block a clear shot</td><td data-l="Next Netcode IG+">Tested where you saw them</td></tr>
+<tr><th scope="row"><a href="#s9"><span class="no">09</span><span>High ping projectiles</span></a></th><td data-l="Master IG+">Appear in front of the gun</td><td data-l="Next Netcode IG+">Leave the gun</td></tr>
+<tr><th scope="row"><a href="#s10"><span class="no">10</span><span>Player models</span></a></th><td data-l="Master IG+">Legs fold and flips land flat</td><td data-l="Next Netcode IG+">New frames and full flips</td></tr>
+<tr><th scope="row"><a href="#s11"><span class="no">11</span><span>Kickers and jump pads</span></a></th><td data-l="Master IG+">Can pull you back down</td><td data-l="Next Netcode IG+">The launch stays</td></tr>
+<tr><th scope="row"><a href="#s12"><span class="no">12</span><span>A hit as you dodge</span></a></th><td data-l="Master IG+">Next dodge comes late</td><td data-l="Next Netcode IG+">Next dodge works at once</td></tr>
+<tr><th scope="row"><a href="#s13"><span class="no">13</span><span>Crosshairs</span></a></th><td data-l="Master IG+">One with 10 layers</td><td data-l="Next Netcode IG+">16 with 32 layers and shapes</td></tr>
+</tbody></table></div>
+
+<div style="display:flex;flex-direction:column;gap:48px">
+<section id="s1" class="pt">
+<div class="pt-h"><div class="n">01</div><div><h3>Weapon keys answer at once</h3><div class="set"><b>On by default.</b> Server setting: Predicted Weapon Switch</div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="tl" role="img" aria-label="The switch starts after a wait for the server and the new weapon fires later"><div class="seg w8" style="left:0;width:16%"></div><div class="seg sw" style="left:16%;width:56%"></div><div class="seg go" style="left:72%;right:0"></div><div class="ph a" style="animation:v-ph 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-a1 6s step-end infinite">You press the key. Nothing happens yet.</div><div class="a" style="visibility:hidden;animation:v-a2 6s step-end infinite">The server answers. The switch runs.</div><div class="a" style="visibility:hidden;animation:v-a3 6s step-end infinite">The new weapon fires.</div></div><div class="leg"><div><i class="sq w8"></i>Waiting for the server</div><div><i class="sq sw"></i>Switching</div><div><i class="sq go"></i>The new weapon fires</div></div></div>
+<p>Your gun goes down only when the server answers your key. With Fast Weapon Switch off your screen could also show the first shot before the server had the new weapon ready.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="tl" role="img" aria-label="The switch starts at once and the new weapon fires earlier"><div class="seg sw" style="left:0%;width:56%"></div><div class="seg go new" style="left:56%;right:0"></div><div class="ph a" style="animation:v-ph 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-b1 6s step-end infinite">You press the key. The switch runs.</div><div class="a" style="visibility:hidden;animation:v-b2 6s step-end infinite">The new weapon fires.</div></div><div class="leg"><div><i class="sq sw"></i>Switching</div><div><i class="sq go new"></i>The new weapon fires</div></div></div>
+<p>Your game starts the switch when you press. The new weapon comes up as fast as on LAN at any ping. Your screen and the server time the first shot together. You can turn it off for yourself.</p>
+</div>
+</div>
+<div class="cell t more"><p>With Fast Weapon Switch off the old gun still finishes its reload first. Going from shock to sniper right after a shot takes as long as before.</p></div>
+</div>
+</section>
+
+<section id="s2" class="pt">
+<div class="pt-h"><div class="n">02</div><div><h3>Rocket jumps start at once at any ping</h3><div class="set"><b>On by default.</b> Server setting: Predicted Self-Knockback</div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The dot waits on the floor and then snaps up" style="height:104px"><div class="ln" style="top:calc(82% + 8px)"></div><div class="boom a" style="left:20%;top:calc(82% + 8px);animation:v-em 6s linear infinite"></div><div class="dot a" style="animation:v-jm 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-c1 6s step-end infinite">You stand on the floor.</div><div class="a" style="visibility:hidden;animation:v-c2 6s step-end infinite">You fire at the floor. The server has to run it first.</div><div class="a" style="visibility:hidden;animation:v-c3 6s step-end infinite">The push arrives. You snap up.</div></div></div>
+<p>Only the server works out the push from your own rocket. You leave the floor a ping later and your view snaps. A hammer jump starts at once but can snap too.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The dot lifts off right after the shot" style="height:104px"><div class="ln" style="top:calc(82% + 8px)"></div><div class="boom a" style="left:20%;top:calc(82% + 8px);animation:v-en 6s linear infinite"></div><div class="dot new a" style="animation:v-jn 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-d1 6s step-end infinite">You stand on the floor.</div><div class="a" style="visibility:hidden;animation:v-d2 6s step-end infinite">You fire at the floor and lift off.</div></div></div>
+<p>Your game works out the push and moves you at once. This covers your own rockets, hammer, flak slug, shock ball and ripper alt fire. On a moving lift or in water the push still comes from the server.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s3" class="pt">
+<div class="pt-h"><div class="n">03</div><div><h3>The translocator throws and moves you at once</h3><div class="set"><b>On by default.</b> Server settings: Deterministic Translocator and Predicted Translocation</div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The disc leaves late and the dot moves to it late" style="height:64px"><div class="ln" style="top:calc(60% + 8px)"></div><div class="disc a" style="animation:v-dm 7s linear infinite"></div><div class="dot a" style="animation:v-pm 7s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-f1 7s step-end infinite">You aim.</div><div class="a" style="visibility:hidden;animation:v-f2 7s step-end infinite">You press fire. No disc yet.</div><div class="a" style="visibility:hidden;animation:v-f3 7s step-end infinite">The disc flies.</div><div class="a" style="visibility:hidden;animation:v-f4 7s step-end infinite">You press alt fire. You are still here.</div><div class="a" style="visibility:hidden;animation:v-f5 7s step-end infinite">You are at the disc.</div></div><div class="leg"><div><i class="d"></i>You</div><div><i class="sq dc"></i>Your disc</div></div></div>
+<p>The server throws the disc and moves you to it. You wait a ping both times. The arm and the throw sound play before there is a disc.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The disc leaves at once and the dot moves to it at once" style="height:64px"><div class="ln" style="top:calc(60% + 8px)"></div><div class="disc a" style="animation:v-dn 7s linear infinite"></div><div class="dot new a" style="animation:v-pn 7s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-g1 7s step-end infinite">You aim.</div><div class="a" style="visibility:hidden;animation:v-g2 7s step-end infinite">You press fire. The disc leaves at once.</div><div class="a" style="visibility:hidden;animation:v-g3 7s step-end infinite">You press alt fire. You are at the disc.</div></div><div class="leg"><div><i class="d new"></i>You</div><div><i class="sq dc"></i>Your disc</div></div></div>
+<p>The disc leaves when you press. When you translocate you are at the disc in the next frame.</p>
+</div>
+</div>
+<div class="cell t"><h2>More translocator changes</h2><ul class="two"><li>Shooting your own disc pushes it on your screen at once.</li><li>A disc stops on players where your screen shows them. Before, it flew on and snapped back.</li><li>A quick click gets through a short burst of packet loss.</li><li>Walking over your own disc picks it up at once.</li><li>The recall, translocate and pickup sounds play at once.</li><li>Your disc bounces off a flag the same way on your screen and on the server.</li></ul></div>
+</div>
+</section>
+
+<section id="s4" class="pt">
+<div class="pt-h"><div class="n">04</div><div><h3>A telefrag counts when your screen shows it</h3><div class="set"><b>On by default.</b> Server setting: Deterministic Translocator</div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="chips"><div class="chip">Your screen: you land on them</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server: they ran on</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end">No telefrag</div></div>
+</div>
+<p>A player who runs away is ahead of what your screen shows. The server checked where they were on the server. So you landed behind them.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="chips"><div class="chip">Your screen: you land on them</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server: checks your screen</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end new">Telefrag</div></div>
+</div>
+<p>The server checks the other players where your screen showed them at the landing. A player who was there only on the server does not get telefragged.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s5" class="pt">
+<div class="pt-h"><div class="n">05</div><div><h3>Shots count where your screen showed the player</h3><div class="set"><b>Always on</b></div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The server tests the shot at a spot beside the player on your screen"><div class="ln"></div><div class="ring a" style="animation:v-run 6s linear infinite"></div><div class="dot a" style="left:64%;animation:v-tst 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-h1 6s step-end infinite">A player runs.</div><div class="a" style="visibility:hidden;animation:v-h2 6s step-end infinite">You click on them.</div><div class="a" style="visibility:hidden;animation:v-h3 6s step-end infinite">Your ping jumped. The server tests beside them.</div></div><div class="leg"><div><i class="r"></i>Where your screen showed them</div><div><i class="d"></i>Where the server tests your shot</div></div></div>
+<p>The server puts the other players back in time by your average ping over the last second. When your ping jumps that is not the moment you saw.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The server tests the shot at the spot your screen showed"><div class="ln"></div><div class="ring a" style="animation:v-run 6s linear infinite"></div><div class="dot new a" style="left:50%;animation:v-tst 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-i1 6s step-end infinite">A player runs.</div><div class="a" style="visibility:hidden;animation:v-i2 6s step-end infinite">You click on them.</div><div class="a" style="visibility:hidden;animation:v-i3 6s step-end infinite">The server tests the same spot. Hit.</div></div><div class="leg"><div><i class="r"></i>Where your screen showed them</div><div><i class="d new"></i>Where the server tests your shot</div></div></div>
+<p>Your game tells the server which moment your screen showed. This covers the sniper rifle, shock beam, enforcer, minigun and pulse beam.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s6" class="pt">
+<div class="pt-h"><div class="n">06</div><div><h3>Shock combos show at once</h3><div class="set"><b>On by default.</b> Client setting: Predictive Shock Combos</div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The ball flies on after the beam hits it and the combo shows late" style="height:72px"><div class="ln"></div><div class="mk" style="left:0"></div><div class="beam a" style="animation:v-beam 6s linear infinite"></div><div class="boom big a" style="left:67.5%;top:50%;animation:v-xm 6s linear infinite"></div><div class="dot a" style="animation:v-bm 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-k1 6s step-end infinite">Your ball flies.</div><div class="a" style="visibility:hidden;animation:v-k2 6s step-end infinite">Your beam hits it. The ball flies on.</div><div class="a" style="visibility:hidden;animation:v-k3 6s step-end infinite">The combo shows.</div></div><div class="leg"><div><i class="d"></i>Your shock ball</div><div><i class="m"></i>Your gun</div></div></div>
+<p>The combo comes from the server a ping later. It hurts players where the server has them by then. A combo right in front of a wall could do nothing.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The combo shows the moment the beam hits the ball" style="height:72px"><div class="ln"></div><div class="mk" style="left:0"></div><div class="beam a" style="animation:v-beam 6s linear infinite"></div><div class="boom big a" style="left:50%;top:50%;animation:v-xn 6s linear infinite"></div><div class="dot new a" style="animation:v-bn 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-l1 6s step-end infinite">Your ball flies.</div><div class="a" style="visibility:hidden;animation:v-l2 6s step-end infinite">Your beam hits it. The combo shows at once.</div></div><div class="leg"><div><i class="d new"></i>Your shock ball</div><div><i class="m"></i>Your gun</div></div></div>
+<p>The combo shows when your beam hits your own ball. The server hurts the players where your screen showed them. A combo right in front of a wall counts.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s7" class="pt">
+<div class="pt-h"><div class="n">07</div><div><h3>Players with an unstable ping run evenly</h3><div class="set"><b>Off by default.</b> Server settings: Tick Interpolation and Adaptive Buffering</div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot runs straight on past the change of direction and is then pulled back" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot a" style="animation:ig-guess 7s linear infinite"></div></div>
+<div class="st"><div class="a" style="animation:ig-g1 7s step-end infinite">The player runs.</div><div class="a" style="visibility:hidden;animation:ig-g2 7s step-end infinite">A change of direction. The guess runs on.</div><div class="a" style="visibility:hidden;animation:ig-g3 7s step-end infinite">Update arrives. A pull back.</div></div>
+<div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d"></i>Where your game draws them</div><div><i class="m"></i>Where the player changes direction</div></div>
+</div>
+<p>Your game moves other players forward at their last speed until the next update. When one of them lags and changes direction they run on the old way and get pulled back.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot follows the ring through the change of direction" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot new a" style="animation:ig-drawn 7s linear infinite"></div></div>
+<div class="st"><div>Drawn between two real updates.</div></div>
+<div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d new"></i>Where your game draws them</div><div><i class="m"></i>Where the player changes direction</div></div>
+</div>
+<p>Tick Interpolation draws other players between two real updates, a little in the past. Adaptive Buffering plays the moves of a lagging player at the pace they made them. You can aim at them again.</p>
+</div>
+</div>
+<div class="cell t"><h2>Both settings in the game</h2><p>Both sides run Next Netcode and the player has a bad connection. Left: both settings off. Right: both on. The yellow dots show where your screen drew the player in each frame.</p><video src="../clips/ti-ab.mp4" controls muted playsinline preload="metadata"></video></div>
+</div>
+</section>
+
+<section id="s8" class="pt">
+<div class="pt-h"><div class="n">08</div><div><h3>Lifts no longer block clear shots</h3><div class="set"><b>Always on</b></div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div class="chk"><div><span>Moving lifts and doors where your screen had them</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div><div><span>Shock ball, flak and disc leave from your spot on a lift</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div><div><span>Smooth view when you jump off a moving lift</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div></div>
+<p>The server put players back in time for your shot and left lifts where they are now. So a platform could block a shot that was clear on your screen.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div class="chk"><div><span>Moving lifts and doors where your screen had them</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div><div><span>Shock ball, flak and disc leave from your spot on a lift</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div><div><span>Smooth view when you jump off a moving lift</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div></div>
+<p>The server puts moving lifts and doors back too. Smooth Lift Jump eases your view when you leave a moving lift. It is a client setting and on by default.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s9" class="pt">
+<div class="pt-h"><div class="n">09</div><div><h3>Projectiles from a high ping player leave the gun</h3><div class="set"><b>Always on</b></div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot appears out in front of the gun and flies on with the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="animation:ig-pop 6s linear infinite"></div><div class="dot a" style="animation:ig-pop 6s linear infinite"></div></div>
+<div class="st"><div>It appears out in front of the gun.</div></div>
+<div class="leg"><div><i class="r"></i>Where the server has it</div><div><i class="d"></i>Where your game draws it</div><div><i class="m"></i>The gun</div></div>
+</div>
+<p>The server flies a new projectile ahead by half the ping of the shooter. At 200 ping a flak chunk appeared about 260 units in front of the gun. It could hit you before you saw it.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="The dot leaves the gun, moves faster and joins the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="animation:ig-pop 6s linear infinite"></div><div class="dot new a" style="animation:ig-glide 6s linear infinite"></div></div>
+<div class="st"><div>It leaves the gun and catches up.</div></div>
+<div class="leg"><div><i class="r"></i>Where the server has it</div><div><i class="d new"></i>Where your game draws it</div><div><i class="m"></i>The gun</div></div>
+</div>
+<p>Your game draws it at the gun and then moves it onto its real spot. This covers rockets, grenades, flak, ripper and bio. Hits still count where the server has it.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s10" class="pt">
+<div class="pt-h"><div class="n">10</div><div><h3>Player models no longer fold, freeze or land flat</h3><div class="set"><b>Always on</b></div></div></div>
+<div class="card">
+<div class="cell t"><p>Master IG+ draws player models like the base game. The clips play at a quarter speed.</p><div class="leg"><div><i class="d"></i>Left: base game and Master IG+</div><div><i class="d new"></i>Right: Next Netcode IG+</div></div></div>
+<div class="clips"><div class="cell t"><h2>A model freezes and then jumps</h2><p>It blends like any other move.</p><video src="../clips/frame_freeze.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="A model freezes and then jumps"></video></div><div class="cell t"><h2>Legs fold when a player switches strafe direction</h2><p>New in-between frames turn the legs and the chest.</p><video src="../clips/StrafeR_to_StrafeL.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="Legs fold when a player switches strafe direction"></video></div><div class="cell t"><h2>A forward flip lands as a pancake</h2><p>The flip plays to its end first. Flip Animation Fix is a client setting and on by default.</p><video src="../clips/Flip_to_LandLgFr.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="A forward flip lands as a pancake"></video></div><div class="cell t"><h2>A forward flip lands early on a ramp</h2><p>The model rolls forward into the landing.</p><video src="../clips/Flip_ramp_male.mp4" autoplay muted loop playsinline controls preload="metadata" aria-label="A forward flip lands early on a ramp"></video></div></div>
+<div class="cell t"><h2>More animation changes</h2><ul class="two"><li>Legs no longer twist when a kicker, jump pad, hammer or rocket launches a player.</li><li>A player who respawns stands at once. Before, they blended out of the pose they died in.</li><li>Custom models and bots keep the animations of the base game.</li><li><a href="https://rxut.github.io/next-netcode/#p6">All ten clips</a> are on the page about the October build.</li></ul></div>
+</div>
+</section>
+
+<section id="s11" class="pt">
+<div class="pt-h"><div class="n">11</div><div><h3>Kickers and jump pads no longer pull you back down</h3><div class="set"><b>Always on</b></div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="chips"><div class="chip">Screen launches you</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server misses edge</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end">Pulled back down</div></div>
+</div>
+<p>When you touch the very edge of a kicker or jump pad it can launch you on your screen and miss you on the server.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="chips"><div class="chip">Screen launches you</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server runs the launch too</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end new">Launch stays</div></div>
+</div>
+<p>Your game tells the server about the launch and the server runs it too. A swJumpPad next to a wall sits at the same spot on both.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s12" class="pt">
+<div class="pt-h"><div class="n">12</div><div><h3>A hit as you dodge no longer delays your next dodge</h3><div class="set"><b>Always on</b></div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="After the hit the dot slows at the landing, snaps to the ring and dodges late" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,75 100,75" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:24%;top:75%"></div><div class="ring a" style="animation:ig-ds 8s linear infinite"></div><div class="dot a" style="animation:ig-dc 8s linear infinite"></div></div>
+<div class="st"><div class="a" style="animation:ig-h1 8s step-end infinite">You run and press dodge.</div><div class="a" style="visibility:hidden;animation:ig-h2 8s step-end infinite">A shot hits you. Dodge refused.</div><div class="a" style="visibility:hidden;animation:ig-h3 8s step-end infinite">Landing snaps. Dodge key waits.</div><div class="a" style="visibility:hidden;animation:ig-h4 8s step-end infinite">The dodge comes late.</div></div>
+<div class="leg"><div><i class="r"></i>Where the server has you</div><div><i class="d"></i>Where your screen has you</div><div><i class="m"></i>Where the shot hits you</div></div>
+</div>
+<p>A shot pushes you as you press dodge and the server does not count the dodge. Your game treats the landing as the end of a dodge. It slows you down and makes you wait.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div class="trk" role="img" aria-label="After the hit the dot lands with the ring and dodges at once" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,75 100,75" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:24%;top:75%"></div><div class="ring a" style="animation:ig-dns 8s linear infinite"></div><div class="dot new a" style="animation:ig-dnc 8s linear infinite"></div></div>
+<div class="st"><div class="a" style="animation:ig-h1 8s step-end infinite">You run and press dodge.</div><div class="a" style="visibility:hidden;animation:ig-h2 8s step-end infinite">A shot hits you. Dodge refused.</div><div class="a" style="visibility:hidden;animation:ig-h5 8s step-end infinite">Landing matches. You dodge at once.</div></div>
+<div class="leg"><div><i class="r"></i>Where the server has you</div><div><i class="d new"></i>Where your screen has you</div><div><i class="m"></i>Where the shot hits you</div></div>
+</div>
+<p>The server tells your game if it counted the dodge. The dodge you pressed is still lost because the shot hit you first on the server.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="s13" class="pt">
+<div class="pt-h"><div class="n">13</div><div><h3>Crosshair Factory 2.0 keeps 16 crosshairs</h3><div class="set"><b>Client setting</b></div></div></div>
+<div class="card"><div class="grid">
+<div class="cell"><div class="lbl cur">Master IG+</div>
+<div class="chk"><div><span>Crosshairs you can keep</span><b>1</b></div><div><span>Layers in one crosshair</span><b>10</b></div><div><span>Shapes</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div><div><span>Switch crosshair with a key</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div></div>
+<p>A layer is a texture or a rectangle.</p>
+</div>
+<div class="cell"><div class="lbl new">Next Netcode IG+</div>
+<div class="chk"><div><span>Crosshairs you can keep</span><b>16</b></div><div><span>Layers in one crosshair</span><b>32</b></div><div><span>Shapes</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div><div><span>Switch crosshair with a key</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div></div>
+<p>A layer can also be a circle, square, diamond or triangle with an outline as thick as you like. You can keep a crosshair for each weapon or map.</p>
+</div>
+</div>
+<div class="arow"><div class="atxt"><h2>Switch with a key</h2><p>Give a crosshair its own key:<br><code>set input F5 CrosshairPreset 1</code></p><p>Step through all of them with one key:<br><code>set input F8 CrosshairPreset next</code></p><p>Your crosshair from Master IG+ is your first preset.</p></div><img src="../crosshair-factory.png" width="1204" height="978" alt="The Crosshair Factory window with eleven crosshair presets in the list on the right" style="width:100%;height:auto;display:block;border:1px solid #2a2a28;border-radius:10px"></div>
+</div>
+</section>
+</div>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<h3>Also in Next Netcode</h3>
+<p>Always on unless a line names a setting.</p>
+<div class="card">
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Hits and hitboxes</span><i>7</i></summary><ul>
+<li>Shots from the sniper rifle leave where your crosshair was on your screen on the exact frame you clicked.</li>
+<li>A sniper shot right after you run into a player counts as your screen shows it. Before, the server fired it from its own spot for you.</li>
+<li>Crouching protects you from point-blank flak, rockets, grenades, bio and pulse balls.</li>
+<li>Ripper blades no longer headshot crouched players at very close range.</li>
+<li>A player fragged at point-blank range no longer leaves an invisible body that blocks players and shots.</li>
+<li>Reduce EyeHeight In Air: your sniper shots leave from your lowered view.</li>
+<li>Animation Adaptive Head Hitbox (Weapon Settings): the head hitbox follows the head you see on every frame.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Hitboxes with the reduced head hitbox on</span><i>3</i></summary><ul>
+<li>Crouching protects your head from shots fired from above as it does on LAN.</li>
+<li>A player walking up stairs keeps their full head hitbox.</li>
+<li>Standing up from a crouch gives your full hitbox back in 0.1 seconds instead of about 0.3.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Pulse gun</span><i>5</i></summary><ul>
+<li>The beam hit sound plays about twice as often. Damage and push are the same.</li>
+<li>The beam no longer looks like it goes through floors and ledges.</li>
+<li>A strafing player can no longer take damage in two places from one beam.</li>
+<li>Pulse and shock beams fired from behind cover show for other players.</li>
+<li>A shield belt glows when a player is only partly in view.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Splash and projectiles</span><i>4</i></summary><ul>
+<li>With Enhanced Splash Rockets on, a rocket jump costs the same health as in the base game. Before, it cost more.</li>
+<li>Flak slug blast chunks start at the blast as in the base game.</li>
+<li>Your own flak slug, bio gel and charged glob fly the same arc on your screen as on the server.</li>
+<li>A rocket no longer explodes in the air where a shock ball was a moment earlier.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Weapons</span><i>4</i></summary><ul>
+<li>The Impact Hammer no longer goes off when you hold fire through a switch to it and let go.</li>
+<li>You can't pick up your own thrown weapon until it has landed and 1.5 seconds have passed. Other players can grab it at any time.</li>
+<li>A thrown weapon no longer gets lost in a wall.</li>
+<li>Fire Time Order (server setting, off by default): two sniper shots in the same server tick run in the order the players fired.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Movement</span><i>8</i></summary><ul>
+<li>A hard push from a shot moves your view to your new spot over 0.1 seconds. Before, it snapped there.</li>
+<li>Push-Safe Aim (server setting, on by default): a shot right after you get pushed leaves from where your screen had you.</li>
+<li>Camera-Only Correction Smoothing (client setting, off by default): when the server corrects you only your camera eases.</li>
+<li>Getting on a lift that is coming down no longer slides you along its edge.</li>
+<li>Player bodies tilt with their aim in the first life after warm-up.</li>
+<li>When you get gibbed, your death camera stays where you died.</li>
+<li>NewAssault: ping no longer stacks the push of a team launch with rockets.</li>
+<li>NewAssault: a hammer on a teammate in the air launches them from the moment the hammerer saw.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Match start and server</span><i>5</i></summary><ul>
+<li>You get one translocator and one Enforcer at match start. Before, the first life after warm-up gave two of each.</li>
+<li>The spawn light and sound show only where a player spawns.</li>
+<li>First blood is announced on servers without tournament mode or warmup.</li>
+<li>Some map pickups no longer disappear when warmup ends.</li>
+<li>A team message that ends in a single % no longer crashes the server. "hp 100%" was enough.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>HUD and menus</span><i>7</i></summary><ul>
+<li>After a death the ammo, weapon bar, armor and boots clear at the same moment as your health.</li>
+<li>Spectators see how many jump boot charges the player has left.</li>
+<li>When you spectate a player you hear their hit sounds.</li>
+<li>When you spectate a player your view follows their aim on time at any frame rate.</li>
+<li>The frame rate no longer drops while the Client tab of the settings menu is open.</li>
+<li>The menu grays out settings a server forces while you play. They no longer stay in your settings after you leave.</li>
+<li>The menu grays out a box that another setting decides and names that setting.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Skins and colors</span><i>3</i></summary><ul>
+<li>Color - Friendlies and Color - Enemies: teammates and enemies can be green or gold as well as red and blue.</li>
+<li>Corpses and players who feign death wear the forced skin.</li>
+<li>Forced models always apply to a player who joins.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Demos</span><i>4</i></summary><ul>
+<li>Server demos record what every player saw. Follow a player to see their aim, their messages and their announcer.</li>
+<li>Client demos show your projectiles and combos as your screen showed them.</li>
+<li>Server and client demos both play back with the IG+ HUD, showing the match timer and the boots counter.</li>
+<li><code>DemoStart</code> works again after you stop a demo on the same map and the new demo gets its own file.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>New settings for you</span><i>5</i></summary><ul>
+<li>Predicted Weapon Switch, Predicted Translocation and Predicted Disc Boost. All three are on by default.</li>
+<li>Predictive Shock Combos and Smooth Lift Jump. Both are on by default.</li>
+<li>Flip Animation Fix, under Advanced: Off or Finish Flip.</li>
+<li>Color - Friendlies and Color - Enemies, below the forced skin choices.</li>
+<li>Location Offset Fix is now off by default. It only shows on UT 469a and 469b where the game needs it.</li>
+</ul></details>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>New for server admins</span><i>8</i></summary><ul>
+<li>Ping compensation, client-side animations and Enhanced Splash Rockets are on by default. They were off in Master IG+.</li>
+<li>PingCompensationMax is 250 ms by default. It was 200.</li>
+<li>All-Weapon Trades decides if a shot fired just before you die still counts. It is off by default.</li>
+<li>Adaptive Buffering and Tick Interpolation are in Server Settings. Both are off by default.</li>
+<li>ThrowPickupDelay sets how long a player waits to take back their own thrown weapon. It is 1.5 seconds by default.</li>
+<li>New mutators NextIG, NextSA and NextSDOM: InstaGib, Sniper Arena and sDOM with hit detection on the server.</li>
+<li>Sub Tick Compensation is now part of ping compensation.</li>
+<li>Server Extrapolation, Snapshot Interpolation, TeleRadius and WarmupTimeLimit are gone. So are the mutators MutFraggerArena, NewNetArena, DisableNewNet and DisableWeapons.</li>
+</ul></details>
+</div>
+</section>
+
+<p class="note">The notes for each test build are on <a href="https://github.com/rxut/InstaGibPlus/releases">GitHub</a>.</p>
+</div>
+</body>
+</html>
