@@ -51,6 +51,7 @@ section.pt{display:flex;flex-direction:column;gap:20px;scroll-margin-top:24px}
 .pt-h div{display:flex;flex-direction:column;gap:10px;align-items:flex-start;min-width:0}
 h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;letter-spacing:-0.02em;text-wrap:balance}
 .tag{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:12px;border:1px solid #2a2a28;color:#8e8d87}
+p .tag,li .tag{display:inline-block}
 .tag.srv{border-color:#f0eee8;color:#f0eee8}
 .why{display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:22px clamp(20px,5vw,28px);background:#131312}
 .pill{font:500 12px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;padding:2px 10px;border-radius:999px;background:#edc54a;color:#0d0d0c;flex:none}
@@ -105,11 +106,18 @@ h3{margin:0;font-weight:600;font-size:clamp(22px,5.6vw,28px);line-height:1.22;le
 .boom.big{width:68px;height:68px;margin:-34px 0 0 -34px}
 .beam{position:absolute;left:0;top:50%;width:50%;height:2px;margin-top:-1px;background:#f0eee8;opacity:0}
  .leg .sq{width:14px;height:10px;border-radius:2px}.leg .sq.dc{height:6px;border-radius:3px;background:#8e8d87}
+/* small scenes */
+.sc{width:100%;height:auto;display:block}
+.leg .sq.you{width:10px;height:10px;border-radius:50%;background:#8e8d87}
+.minis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr));gap:1px;background:#2a2a28}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.pair>div{display:flex;flex-direction:column;gap:6px}
+.cap2{font-size:13px;line-height:19px;font-weight:500}
 /* compact layout */
 .w{gap:56px;padding-top:clamp(40px,7vw,72px)}
 .set{font:500 13px/1.6 "Geist Mono",ui-monospace,Menlo,monospace;color:#8e8d87;text-wrap:pretty}
 .set b{font-weight:500;color:#f0eee8}
-.pt-h div{gap:6px}.pt-h .set{display:block}.cell.t>video{margin-top:auto}.arow{padding:clamp(18px,4.5vw,24px)}
+.pt-h div{gap:6px}.pt-h .set{display:block}.cell.t>video{margin-top:auto}.cell.t.mini>video{margin-top:0}.arow{padding:clamp(18px,4.5vw,24px)}
 .two{display:block;columns:2 380px;column-gap:48px}.two li{font-size:15px;line-height:23px;margin-bottom:8px;break-inside:avoid}
 section.pt{gap:16px}
 .cell{gap:16px;padding:clamp(18px,4.5vw,24px)}.why{padding:16px clamp(18px,4.5vw,24px)}
@@ -180,7 +188,41 @@ details li{font-size:15px;line-height:23px;margin:0 0 8px;break-inside:avoid}
 @keyframes v-xn{0%{opacity:0;transform:scale(.2)}40%{opacity:0;transform:scale(.2)}40.01%{opacity:1;transform:scale(.3)}53%{opacity:0;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 @keyframes v-l1{0%{visibility:visible}40%{visibility:hidden}100%{visibility:hidden}}
 @keyframes v-l2{0%{visibility:hidden}40%{visibility:visible}100%{visibility:visible}}
-@media (prefers-reduced-motion: reduce){.a{animation-play-state:paused !important;animation-delay:-3.45s !important}}
+@keyframes pc-d{0%{transform:translateX(0);opacity:0}4%{opacity:1}40%{transform:translateX(120px)}92%{transform:translateX(120px);opacity:1}96%,100%{transform:translateX(120px);opacity:0}}
+@keyframes pc-r0{0%{transform:translateX(0);opacity:0}4%{opacity:1}40%{transform:translateX(120px)}92%{transform:translateX(120px);opacity:1}96%,100%{transform:translateX(120px);opacity:0}}
+@keyframes pc-r1{0%{transform:translateX(0);opacity:0}4%{opacity:1}40%{transform:translateX(120px)}50%{transform:translateX(120px)}62%{transform:translateX(72px)}92%{transform:translateX(72px);opacity:1}96%,100%{transform:translateX(72px);opacity:0}}
+@keyframes pc-b{0%,41%{opacity:0}41.01%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes pc-h{0%,63%{opacity:0;transform:scale(.3)}63.01%{opacity:1;transform:scale(.4)}72%,92%{opacity:1;transform:scale(1)}96%,100%{opacity:0}}
+@keyframes pc-c1{0%{visibility:visible}41%{visibility:hidden}100%{visibility:hidden}}
+@keyframes pc-c2{0%{visibility:hidden}41%{visibility:visible}52%{visibility:hidden}100%{visibility:hidden}}
+@keyframes pc-c3{0%{visibility:hidden}52%{visibility:visible}100%{visibility:visible}}
+@keyframes pc-e1{0%{visibility:visible}41%{visibility:hidden}100%{visibility:hidden}}
+@keyframes pc-e2{0%{visibility:hidden}41%{visibility:visible}50%{visibility:hidden}100%{visibility:hidden}}
+@keyframes pc-e3{0%{visibility:hidden}50%{visibility:visible}63%{visibility:hidden}100%{visibility:hidden}}
+@keyframes pc-e4{0%{visibility:hidden}63%{visibility:visible}100%{visibility:visible}}
+@keyframes m-r1{0%,10%{transform:translateX(0);opacity:0}10.01%{transform:translateX(0);opacity:1}30%{transform:translateX(30px);opacity:1}30.01%,100%{transform:translateX(30px);opacity:0}}
+@keyframes m-b1{0%,30%{opacity:0;transform:scale(.3)}30.01%{opacity:1;transform:scale(.4)}40%{opacity:.9;transform:scale(1)}92%{opacity:.9;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}
+@keyframes m-r2{0%,10%{transform:translateX(0);opacity:0}10.01%{transform:translateX(0);opacity:1}88%{transform:translateX(118px);opacity:1}88.01%,100%{transform:translateX(118px);opacity:0}}
+@keyframes m-s1{0%,20%{opacity:0}20.01%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes m-b2{0%,20%{opacity:0;transform:scale(.3)}20.01%{opacity:1;transform:scale(.4)}30%{opacity:.9;transform:scale(1)}92%{opacity:.9;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}
+@keyframes m-p1{0%,29.99%{transform:translateX(0)}30%,100%{transform:translateX(-62px)}}
+@keyframes m-p2{0%,30%{transform:translateX(0)}50%,100%{transform:translateX(-62px)}}
+@keyframes m-sl{0%,6%{opacity:0;transform:translate(0,0)}6.01%{opacity:1;transform:translate(0,0)}30%{opacity:1;transform:translate(56px,12px)}30.01%,100%{opacity:0;transform:translate(56px,12px)}}
+@keyframes m-b3{0%,30%{opacity:0;transform:scale(.3)}30.01%{opacity:1;transform:scale(.4)}45%,100%{opacity:0;transform:scale(1)}}
+@keyframes m-f1{0%,30%{opacity:0;transform:translate(var(--a),var(--b))}30.01%{opacity:1;transform:translate(var(--a),var(--b))}70%{opacity:1;transform:translate(var(--c),var(--d))}80%,100%{opacity:0;transform:translate(var(--c),var(--d))}}
+@keyframes m-f2{0%,30%{opacity:0;transform:translate(var(--a),var(--b))}30.01%{opacity:1;transform:translate(var(--a),var(--b))}70%{opacity:1;transform:translate(var(--c),var(--d))}80%,100%{opacity:0;transform:translate(var(--c),var(--d))}}
+@keyframes o-rk{0%,8%{opacity:0;transform:translate(0,0)}8.01%{opacity:1;transform:translate(0,0)}30%{opacity:1;transform:translate(52px,18px)}30.01%,100%{opacity:0;transform:translate(52px,18px)}}
+@keyframes o-bl{0%,30%{opacity:0;transform:scale(.2)}30.01%{opacity:1;transform:scale(.3)}45%{opacity:.9;transform:scale(1)}92%{opacity:.9}96%,100%{opacity:0;transform:scale(1)}}
+@keyframes o-dm{0%,38%{opacity:0}38.01%,92%{opacity:1}96%,100%{opacity:0}}
+@keyframes o-t1{0%,14%{transform:translateX(0);opacity:0}14.01%{transform:translateX(0);opacity:1}34%{transform:translateX(91px);opacity:1}34.01%,100%{transform:translateX(91px);opacity:0}}
+@keyframes o-t2{0%,6%{transform:translateX(0);opacity:0}6.01%{transform:translateX(0);opacity:1}34%{transform:translateX(-46px);opacity:1}34.01%,100%{transform:translateX(-46px);opacity:0}}
+@keyframes o-t3{0%,6%{transform:translateX(0);opacity:0}6.01%{opacity:1;transform:translateX(0)}48%{transform:translateX(-91px);opacity:1}48.01%,100%{transform:translateX(-91px);opacity:0}}
+@keyframes o-dead{0%,34%{opacity:1}34.01%,92%{opacity:.25}96%,100%{opacity:1}}
+@keyframes o-dead2{0%,48%{opacity:1}48.01%,92%{opacity:.25}96%,100%{opacity:1}}
+@keyframes o-f1{0%,8%{transform:translateX(0);opacity:0}8.01%{transform:translateX(0);opacity:1}54%,92%{transform:translateX(104px);opacity:1}96%,100%{transform:translateX(104px);opacity:0}}
+@keyframes o-f2{0%,22%{transform:translateX(0);opacity:0}22.01%{transform:translateX(0);opacity:1}48%,92%{transform:translateX(80px);opacity:1}96%,100%{transform:translateX(80px);opacity:0}}
+@keyframes o-win{0%,56%{opacity:0;transform:scale(.3)}56.01%{opacity:1;transform:scale(.4)}66%{opacity:.9;transform:scale(1)}92%{opacity:.9;transform:scale(1)}96%,100%{opacity:0;transform:scale(1)}}
+@media (prefers-reduced-motion: reduce){.a{animation-play-state:paused !important;animation-delay:-3.45s !important}.a.late{animation-delay:-6.2s !important}.mini .a{animation-delay:-2s !important}}
 /* checklists and chips */
 .chk{display:flex;flex-direction:column}
 .chk div{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:9px 0;font-size:14px;line-height:20px;border-bottom:1px solid #2a2a28}
@@ -224,13 +266,40 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <h1><span class="y">Next Netcode IG+</span> <span class="g">vs</span> Master IG+</h1>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div class="who"><div class="k"><div class="lbl big cur">Master IG+</div></div><div class="v">The IG+ version that Normal Weapons servers ran before Next Netcode.</div></div>
-<div class="who"><div class="k"><div class="lbl big new">Next Netcode IG+</div></div><div class="v">The version on the servers now. It has 673 commits in 65 test builds since it split from Master IG+ in February 2026.</div></div>
+<div class="who"><div class="k"><div class="lbl big new">Next Netcode IG+</div></div><div class="v">The version on the servers now. It has more than 670 changes since it split from Master IG+ in February 2026. Players tried them out in 65 test versions.</div></div>
 </div>
 <ul class="read">
 <li>This page is about Normal Weapons. Both sides have ping compensation on for every weapon but the translocator and use the default client settings. InstaGib has <a href="https://rxut.github.io/next-instagib/">its own page</a>.</li>
-<li>The moving drawings show how it works and are not game footage. Changes since October are on <a href="https://rxut.github.io/next-netcode/">this page</a>.</li>
+<li>The films are from the game. The moving drawings show how it works. Changes since October are on <a href="https://rxut.github.io/next-netcode/">this page</a>.</li>
 </ul>
 </header>
+
+<section id="pc" class="pt">
+<div style="display:flex;flex-direction:column;gap:6px"><h3>What ping compensation does</h3><div class="set"><b>Also called server rewind.</b> Both versions have it.</div></div>
+<div class="card">
+<div class="cell"><p>Your screen shows other players a little late and your shot takes time to reach the server. By then a running player is further on. At 100 ping that is more than the width of a player.</p></div>
+<div class="grid">
+<div class="cell"><div class="lbl cur">Without ping compensation</div>
+<svg class="sc" viewBox="0 0 320 128" role="img" aria-label="The server has the player further on and your shot misses"><path d="M16 34 H304" stroke="#2a2a28" stroke-width="1.5"/><path class="a late" style="animation:pc-b 8s linear infinite" d="M160 104 V34" stroke="#f0eee8" stroke-width="2"/><circle class="a late" style="animation:pc-r0 8s linear infinite" cx="88" cy="34" r="14" fill="none" stroke="#8e8d87" stroke-width="2"/><circle class="a late" style="animation:pc-d 8s linear infinite" cx="40" cy="34" r="8" fill="#f0eee8"/><circle cx="160" cy="112" r="8" fill="#8e8d87"/><path d="M160 104 V96" stroke="#8e8d87" stroke-width="4"/></svg>
+<div class="st"><div class="a late" style="animation:pc-c1 8s step-end infinite">A player runs past you.</div><div class="a late" style="visibility:hidden;animation:pc-c2 8s step-end infinite">You shoot at them.</div><div class="a late" style="visibility:hidden;animation:pc-c3 8s step-end infinite">The server has them further on. You miss.</div></div>
+<div class="leg"><div><i class="d"></i>Where you see the player</div><div><i class="r"></i>Where the server has them</div><div><i class="sq you"></i>You</div></div>
+<p>You have to aim ahead of a running player. The higher your ping, the further ahead.</p>
+</div>
+<div class="cell"><div class="lbl cur">With ping compensation</div>
+<svg class="sc" viewBox="0 0 320 128" role="img" aria-label="The server moves the player back to where you saw them and your shot hits"><path d="M16 34 H304" stroke="#2a2a28" stroke-width="1.5"/><path class="a late" style="animation:pc-b 8s linear infinite" d="M160 104 V34" stroke="#f0eee8" stroke-width="2"/><circle class="a late" style="animation:pc-r1 8s linear infinite" cx="88" cy="34" r="14" fill="none" stroke="#8e8d87" stroke-width="2"/><circle class="a late" style="animation:pc-d 8s linear infinite" cx="40" cy="34" r="8" fill="#f0eee8"/><circle class="a late" style="transform-origin:160px 34px;animation:pc-h 8s linear infinite" cx="160" cy="34" r="22" fill="none" stroke="#f0eee8" stroke-width="2.5"/><circle cx="160" cy="112" r="8" fill="#8e8d87"/><path d="M160 104 V96" stroke="#8e8d87" stroke-width="4"/></svg>
+<div class="st"><div class="a late" style="animation:pc-e1 8s step-end infinite">A player runs past you.</div><div class="a late" style="visibility:hidden;animation:pc-e2 8s step-end infinite">You shoot at them.</div><div class="a late" style="visibility:hidden;animation:pc-e3 8s step-end infinite">The server rewinds them.</div><div class="a late" style="visibility:hidden;animation:pc-e4 8s step-end infinite">They are where you saw them. You hit.</div></div>
+<div class="leg"><div><i class="d"></i>Where you see the player</div><div><i class="r"></i>Where the server has them</div><div><i class="sq you"></i>You</div></div>
+<p>You aim right at the player. The server rewinds them to where you saw them and then checks if you hit.</p>
+</div>
+</div>
+<div class="grid">
+<div class="cell t"><h2>Which weapons</h2><p>The server rewinds for the sniper rifle, shock beam, enforcer, minigun and pulse beam. Rockets, flak and other projectiles start a little further along their path instead.</p></div>
+<div class="cell t"><h2>The downside</h2><p>You can get hit just after you run behind a wall. The shooter still saw you in the open.</p></div>
+<div class="cell t"><h2>The limit</h2><p>It covers up to 250 ping by default. In Master IG+ it was 200. Above that you have to aim ahead a little again.</p></div>
+<div class="cell t"><h2><span class="y">What Next Netcode changes</span></h2><p>Master IG+ guesses how far to rewind. Next Netcode knows <a href="#s5">what your screen showed</a>. It also rewinds <a href="#s8">lifts</a> and the players in your <a href="#s6">shock combo</a>.</p></div>
+</div>
+</div>
+</section>
 
 <div class="tbl"><table class="sum">
 <thead><tr><th style="width:32%"></th><th style="width:32%"><div class="lbl cur">Master IG+</div></th><th><div class="lbl new">Next Netcode IG+</div></th></tr></thead>
@@ -239,10 +308,10 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <tr><th scope="row"><a href="#s2"><span class="no">02</span><span>Rocket jumps</span></a></th><td data-l="Master IG+">Start late and snap</td><td data-l="Next Netcode IG+">Start at once</td></tr>
 <tr><th scope="row"><a href="#s3"><span class="no">03</span><span>Translocator</span></a></th><td data-l="Master IG+">Answers a ping later</td><td data-l="Next Netcode IG+">Answers when you press</td></tr>
 <tr><th scope="row"><a href="#s4"><span class="no">04</span><span>Telefrag on a runner</span></a></th><td data-l="Master IG+">You can land behind them</td><td data-l="Next Netcode IG+">Counts when your screen shows it</td></tr>
-<tr><th scope="row"><a href="#s5"><span class="no">05</span><span>Your shots</span></a></th><td data-l="Master IG+">Tested by your average ping</td><td data-l="Next Netcode IG+">Tested at the moment you saw</td></tr>
+<tr><th scope="row"><a href="#s5"><span class="no">05</span><span>Your shots</span></a></th><td data-l="Master IG+">Can miss when your ping jumps</td><td data-l="Next Netcode IG+">Hit where you see the player</td></tr>
 <tr><th scope="row"><a href="#s6"><span class="no">06</span><span>Shock combos</span></a></th><td data-l="Master IG+">Show a ping later</td><td data-l="Next Netcode IG+">Show when your beam hits</td></tr>
 <tr><th scope="row"><a href="#s7"><span class="no">07</span><span>Unstable ping</span></a></th><td data-l="Master IG+">Players skip and snap back</td><td data-l="Next Netcode IG+">Players run evenly (off by default)</td></tr>
-<tr><th scope="row"><a href="#s8"><span class="no">08</span><span>Lifts</span></a></th><td data-l="Master IG+">Can block a clear shot</td><td data-l="Next Netcode IG+">Tested where you saw them</td></tr>
+<tr><th scope="row"><a href="#s8"><span class="no">08</span><span>Lifts</span></a></th><td data-l="Master IG+">Can block a clear shot</td><td data-l="Next Netcode IG+">Block only what you see blocked</td></tr>
 <tr><th scope="row"><a href="#s9"><span class="no">09</span><span>High ping projectiles</span></a></th><td data-l="Master IG+">Appear in front of the gun</td><td data-l="Next Netcode IG+">Leave the gun</td></tr>
 <tr><th scope="row"><a href="#s10"><span class="no">10</span><span>Player models</span></a></th><td data-l="Master IG+">Legs fold and flips land flat</td><td data-l="Next Netcode IG+">New frames and full flips</td></tr>
 <tr><th scope="row"><a href="#s11"><span class="no">11</span><span>Kickers and jump pads</span></a></th><td data-l="Master IG+">Can pull you back down</td><td data-l="Next Netcode IG+">The launch stays</td></tr>
@@ -269,13 +338,11 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 
 <section id="s2" class="pt">
 <div class="pt-h"><div class="n">02</div><div><h3>Rocket jumps start at once at any ping</h3><div class="set"><b>On by default.</b> Server setting: Predicted Self-Knockback</div></div></div>
-<div class="card"><div class="grid">
+<div class="card"><div class="cell t"><video autoplay muted loop playsinline controls preload="metadata" aria-label="On Master the blast and the push come late and the view snaps. On Next they come sooner and the view rises evenly."><source media="(max-width:640px)" src="../clips/vs-rocket-s.mp4" type="video/mp4"><source src="../clips/vs-rocket.mp4" type="video/mp4"></video><div class="set">150 ping. Half speed.</div></div><div class="grid">
 <div class="cell"><div class="lbl cur">Master IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The dot waits on the floor and then snaps up" style="height:104px"><div class="ln" style="top:calc(82% + 8px)"></div><div class="boom a" style="left:20%;top:calc(82% + 8px);animation:v-em 6s linear infinite"></div><div class="dot a" style="animation:v-jm 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-c1 6s step-end infinite">You stand on the floor.</div><div class="a" style="visibility:hidden;animation:v-c2 6s step-end infinite">You fire at the floor. The server has to run it first.</div><div class="a" style="visibility:hidden;animation:v-c3 6s step-end infinite">The push arrives. You snap up.</div></div></div>
-<p>Only the server works out the push from your own rocket. You leave the floor a ping later and your view snaps. A hammer jump starts at once but can snap too.</p>
+<p>Only the server works out the push from your own rocket. It comes a ping later and your view snaps. A hammer jump starts at once but can snap too.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The dot lifts off right after the shot" style="height:104px"><div class="ln" style="top:calc(82% + 8px)"></div><div class="boom a" style="left:20%;top:calc(82% + 8px);animation:v-en 6s linear infinite"></div><div class="dot new a" style="animation:v-jn 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-d1 6s step-end infinite">You stand on the floor.</div><div class="a" style="visibility:hidden;animation:v-d2 6s step-end infinite">You fire at the floor and lift off.</div></div></div>
 <p>Your game works out the push and moves you at once. This covers your own rockets, hammer, flak slug, shock ball and ripper alt fire. On a moving lift or in water the push still comes from the server.</p>
 </div>
 </div>
@@ -284,13 +351,11 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 
 <section id="s3" class="pt">
 <div class="pt-h"><div class="n">03</div><div><h3>The translocator throws and moves you at once</h3><div class="set"><b>On by default.</b> Server settings: Deterministic Translocator and Predicted Translocation</div></div></div>
-<div class="card"><div class="grid">
+<div class="card"><div class="cell t"><video autoplay muted loop playsinline controls preload="metadata" aria-label="On Master the disc and the teleport come late. On Next they come at once."><source media="(max-width:640px)" src="../clips/vs-tloc-s.mp4" type="video/mp4"><source src="../clips/vs-tloc.mp4" type="video/mp4"></video><div class="set">150 ping. Half speed.</div></div><div class="grid">
 <div class="cell"><div class="lbl cur">Master IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The disc leaves late and the dot moves to it late" style="height:64px"><div class="ln" style="top:calc(60% + 8px)"></div><div class="disc a" style="animation:v-dm 7s linear infinite"></div><div class="dot a" style="animation:v-pm 7s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-f1 7s step-end infinite">You aim.</div><div class="a" style="visibility:hidden;animation:v-f2 7s step-end infinite">You press fire. No disc yet.</div><div class="a" style="visibility:hidden;animation:v-f3 7s step-end infinite">The disc flies.</div><div class="a" style="visibility:hidden;animation:v-f4 7s step-end infinite">You press alt fire. You are still here.</div><div class="a" style="visibility:hidden;animation:v-f5 7s step-end infinite">You are at the disc.</div></div><div class="leg"><div><i class="d"></i>You</div><div><i class="sq dc"></i>Your disc</div></div></div>
 <p>The server throws the disc and moves you to it. You wait a ping both times. The arm and the throw sound play before there is a disc.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The disc leaves at once and the dot moves to it at once" style="height:64px"><div class="ln" style="top:calc(60% + 8px)"></div><div class="disc a" style="animation:v-dn 7s linear infinite"></div><div class="dot new a" style="animation:v-pn 7s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-g1 7s step-end infinite">You aim.</div><div class="a" style="visibility:hidden;animation:v-g2 7s step-end infinite">You press fire. The disc leaves at once.</div><div class="a" style="visibility:hidden;animation:v-g3 7s step-end infinite">You press alt fire. You are at the disc.</div></div><div class="leg"><div><i class="d new"></i>You</div><div><i class="sq dc"></i>Your disc</div></div></div>
 <p>The disc leaves when you press. When you translocate you are at the disc in the next frame.</p>
 </div>
 </div>
@@ -300,17 +365,11 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 
 <section id="s4" class="pt">
 <div class="pt-h"><div class="n">04</div><div><h3>A telefrag counts when your screen shows it</h3><div class="set"><b>On by default.</b> Server setting: Deterministic Translocator</div></div></div>
-<div class="card"><div class="grid">
+<div class="card"><div class="cell t"><video autoplay muted loop playsinline controls preload="metadata" aria-label="You land on a runner. No frag on Master. A telefrag on Next."><source media="(max-width:640px)" src="../clips/vs-telefrag-s.mp4" type="video/mp4"><source src="../clips/vs-telefrag.mp4" type="video/mp4"></video><div class="set">150 ping. Half speed.</div></div><div class="grid">
 <div class="cell"><div class="lbl cur">Master IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<div class="chips"><div class="chip">Your screen: you land on them</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server: they ran on</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end">No telefrag</div></div>
-</div>
-<p>A player who runs away is ahead of what your screen shows. The server checked where they were on the server. So you landed behind them.</p>
+<p>A player who runs away is ahead of what your screen shows. The server looked at where they are by now. So you landed behind them.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<div class="chips"><div class="chip">Your screen: you land on them</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip">Server: checks your screen</div><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><div class="chip end new">Telefrag</div></div>
-</div>
 <p>The server checks the other players where your screen showed them at the landing. A player who was there only on the server does not get telefragged.</p>
 </div>
 </div>
@@ -318,15 +377,15 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </section>
 
 <section id="s5" class="pt">
-<div class="pt-h"><div class="n">05</div><div><h3>Shots count where your screen showed the player</h3><div class="set"><b>Always on</b></div></div></div>
+<div class="pt-h"><div class="n">05</div><div><h3>Your shots hit where you see the player</h3><div class="set"><b>Always on</b></div></div></div>
 <div class="card"><div class="grid">
 <div class="cell"><div class="lbl cur">Master IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The server tests the shot at a spot beside the player on your screen"><div class="ln"></div><div class="ring a" style="animation:v-run 6s linear infinite"></div><div class="dot a" style="left:64%;animation:v-tst 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-h1 6s step-end infinite">A player runs.</div><div class="a" style="visibility:hidden;animation:v-h2 6s step-end infinite">You click on them.</div><div class="a" style="visibility:hidden;animation:v-h3 6s step-end infinite">Your ping jumped. The server tests beside them.</div></div><div class="leg"><div><i class="r"></i>Where your screen showed them</div><div><i class="d"></i>Where the server tests your shot</div></div></div>
-<p>The server puts the other players back in time by your average ping over the last second. When your ping jumps that is not the moment you saw.</p>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The server tests the shot at a spot beside the player on your screen"><div class="ln"></div><div class="ring a" style="animation:v-run 6s linear infinite"></div><div class="dot a" style="left:64%;animation:v-tst 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-h1 6s step-end infinite">A player runs.</div><div class="a" style="visibility:hidden;animation:v-h2 6s step-end infinite">You click on them.</div><div class="a" style="visibility:hidden;animation:v-h3 6s step-end infinite">The server looks in the wrong spot. You miss.</div></div><div class="leg"><div><i class="r"></i>Where your screen showed them</div><div><i class="d"></i>Where the server looks for them</div></div></div>
+<p>The server guesses from your average ping how far to rewind. When your ping jumps it guesses wrong and looks beside the player.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The server tests the shot at the spot your screen showed"><div class="ln"></div><div class="ring a" style="animation:v-run 6s linear infinite"></div><div class="dot new a" style="left:50%;animation:v-tst 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-i1 6s step-end infinite">A player runs.</div><div class="a" style="visibility:hidden;animation:v-i2 6s step-end infinite">You click on them.</div><div class="a" style="visibility:hidden;animation:v-i3 6s step-end infinite">The server tests the same spot. Hit.</div></div><div class="leg"><div><i class="r"></i>Where your screen showed them</div><div><i class="d new"></i>Where the server tests your shot</div></div></div>
-<p>Your game tells the server which moment your screen showed. This covers the sniper rifle, shock beam, enforcer, minigun and pulse beam.</p>
+<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The server tests the shot at the spot your screen showed"><div class="ln"></div><div class="ring a" style="animation:v-run 6s linear infinite"></div><div class="dot new a" style="left:50%;animation:v-tst 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-i1 6s step-end infinite">A player runs.</div><div class="a" style="visibility:hidden;animation:v-i2 6s step-end infinite">You click on them.</div><div class="a" style="visibility:hidden;animation:v-i3 6s step-end infinite">The server looks where you saw them. You hit.</div></div><div class="leg"><div><i class="r"></i>Where your screen showed them</div><div><i class="d new"></i>Where the server looks for them</div></div></div>
+<p>Your game tells the server what your screen showed when you clicked. The server rewinds to exactly that. This covers the sniper rifle, shock beam, enforcer, minigun and pulse beam.</p>
 </div>
 </div>
 </div>
@@ -334,13 +393,11 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 
 <section id="s6" class="pt">
 <div class="pt-h"><div class="n">06</div><div><h3>Shock combos show at once</h3><div class="set"><b>On by default.</b> Client setting: Predictive Shock Combos</div></div></div>
-<div class="card"><div class="grid">
+<div class="card"><div class="cell t"><video autoplay muted loop playsinline controls preload="metadata" aria-label="The combo shows late on Master and at once on Next."><source media="(max-width:640px)" src="../clips/vs-combo-s.mp4" type="video/mp4"><source src="../clips/vs-combo.mp4" type="video/mp4"></video><div class="set">150 ping. Half speed.</div></div><div class="grid">
 <div class="cell"><div class="lbl cur">Master IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The ball flies on after the beam hits it and the combo shows late" style="height:72px"><div class="ln"></div><div class="mk" style="left:0"></div><div class="beam a" style="animation:v-beam 6s linear infinite"></div><div class="boom big a" style="left:67.5%;top:50%;animation:v-xm 6s linear infinite"></div><div class="dot a" style="animation:v-bm 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-k1 6s step-end infinite">Your ball flies.</div><div class="a" style="visibility:hidden;animation:v-k2 6s step-end infinite">Your beam hits it. The ball flies on.</div><div class="a" style="visibility:hidden;animation:v-k3 6s step-end infinite">The combo shows.</div></div><div class="leg"><div><i class="d"></i>Your shock ball</div><div><i class="m"></i>Your gun</div></div></div>
 <p>The combo comes from the server a ping later. It hurts players where the server has them by then. A combo right in front of a wall could do nothing.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px"><div class="trk" role="img" aria-label="The combo shows the moment the beam hits the ball" style="height:72px"><div class="ln"></div><div class="mk" style="left:0"></div><div class="beam a" style="animation:v-beam 6s linear infinite"></div><div class="boom big a" style="left:50%;top:50%;animation:v-xn 6s linear infinite"></div><div class="dot new a" style="animation:v-bn 6s linear infinite"></div></div><div class="st"><div class="a" style="animation:v-l1 6s step-end infinite">Your ball flies.</div><div class="a" style="visibility:hidden;animation:v-l2 6s step-end infinite">Your beam hits it. The combo shows at once.</div></div><div class="leg"><div><i class="d new"></i>Your shock ball</div><div><i class="m"></i>Your gun</div></div></div>
 <p>The combo shows when your beam hits your own ball. The server hurts the players where your screen showed them. A combo right in front of a wall counts.</p>
 </div>
 </div>
@@ -353,7 +410,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="cell"><div class="lbl cur">Master IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div class="trk" role="img" aria-label="The dot runs straight on past the change of direction and is then pulled back" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot a" style="animation:ig-guess 7s linear infinite"></div></div>
-<div class="st"><div class="a" style="animation:ig-g1 7s step-end infinite">The player runs.</div><div class="a" style="visibility:hidden;animation:ig-g2 7s step-end infinite">A change of direction. The guess runs on.</div><div class="a" style="visibility:hidden;animation:ig-g3 7s step-end infinite">Update arrives. A pull back.</div></div>
+<div class="st"><div class="a" style="animation:ig-g1 7s step-end infinite">The player runs.</div><div class="a" style="visibility:hidden;animation:ig-g2 7s step-end infinite">They turn. Your screen runs them straight on.</div><div class="a" style="visibility:hidden;animation:ig-g3 7s step-end infinite">Your screen pulls them back.</div></div>
 <div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d"></i>Where your game draws them</div><div><i class="m"></i>Where the player changes direction</div></div>
 </div>
 <p>Your game moves other players forward at their last speed until the next update. When one of them lags and changes direction they run on the old way and get pulled back.</p>
@@ -361,10 +418,10 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <div class="cell"><div class="lbl new">Next Netcode IG+</div>
 <div style="display:flex;flex-direction:column;gap:10px">
 <div class="trk" role="img" aria-label="The dot follows the ring through the change of direction" style="height:72px"><svg viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><polyline points="0,70 38,70 50,25 100,25" fill="none" stroke="#2a2a28" stroke-width="1" vector-effect="non-scaling-stroke"/></svg><div class="mk" style="left:38%;top:70%"></div><div class="ring a" style="animation:ig-true 7s linear infinite"></div><div class="dot new a" style="animation:ig-drawn 7s linear infinite"></div></div>
-<div class="st"><div>Drawn between two real updates.</div></div>
+<div class="st"><div>Drawn where they really ran.</div></div>
 <div class="leg"><div><i class="r"></i>Where the player really is</div><div><i class="d new"></i>Where your game draws them</div><div><i class="m"></i>Where the player changes direction</div></div>
 </div>
-<p>Tick Interpolation draws other players between two real updates, a little in the past. Adaptive Buffering plays the moves of a lagging player at the pace they made them. You can aim at them again.</p>
+<p>Tick Interpolation shows other players where they really ran, a little later. Adaptive Buffering plays the moves of a lagging player at the pace they made them. You can aim at them again.</p>
 </div>
 </div>
 <div class="cell t"><h2>Both settings in the game</h2><p>Both sides run Next Netcode and the player has a bad connection. Left: both settings off. Right: both on. The yellow dots show where your screen drew the player in each frame.</p><video src="../clips/ti-ab.mp4" controls muted playsinline preload="metadata"></video></div>
@@ -373,14 +430,12 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 
 <section id="s8" class="pt">
 <div class="pt-h"><div class="n">08</div><div><h3>Lifts no longer block clear shots</h3><div class="set"><b>Always on</b></div></div></div>
-<div class="card"><div class="grid">
+<div class="card"><div class="cell t"><video autoplay muted loop playsinline controls preload="metadata" aria-label="A sniper shot at a player on a rising lift. Blocked on Master. A hit on Next."><source media="(max-width:640px)" src="../clips/vs-lift-s.mp4" type="video/mp4"><source src="../clips/vs-lift.mp4" type="video/mp4"></video><div class="set">150 ping. Half speed.</div></div><div class="grid">
 <div class="cell"><div class="lbl cur">Master IG+</div>
-<div class="chk"><div><span>Moving lifts and doors where your screen had them</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div><div><span>Shock ball, flak and disc leave from your spot on a lift</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div><div><span>Smooth view when you jump off a moving lift</span><b><svg viewBox="0 0 14 14" style="stroke:#f0eee8"><path d="M4 4 L10 10 M10 4 L4 10"/></svg>No</b></div></div>
-<p>The server put players back in time for your shot and left lifts where they are now. So a platform could block a shot that was clear on your screen.</p>
+<p>The server rewound the players for your shot but not the lifts. So a platform could block a shot that was clear on your screen.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode IG+</div>
-<div class="chk"><div><span>Moving lifts and doors where your screen had them</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div><div><span>Shock ball, flak and disc leave from your spot on a lift</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div><div><span>Smooth view when you jump off a moving lift</span><b><svg viewBox="0 0 14 14" style="stroke:#edc54a"><path d="M3 7.5 L6 10.5 L11 4"/></svg>Yes</b></div></div>
-<p>The server puts moving lifts and doors back too. Smooth Lift Jump eases your view when you leave a moving lift. It is a client setting and on by default.</p>
+<p>The server rewinds moving lifts and doors too. Smooth Lift Jump eases your view when you leave a moving lift. It is a client setting and on by default.</p>
 </div>
 </div>
 </div>
@@ -388,21 +443,11 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 
 <section id="s9" class="pt">
 <div class="pt-h"><div class="n">09</div><div><h3>Projectiles from a high ping player leave the gun</h3><div class="set"><b>Always on</b></div></div></div>
-<div class="card"><div class="grid">
+<div class="card"><div class="cell t"><video autoplay muted loop playsinline controls preload="metadata" aria-label="A rocket first shows in front of the player on Master and at the gun on Next."><source media="(max-width:640px)" src="../clips/vs-high-s.mp4" type="video/mp4"><source src="../clips/vs-high.mp4" type="video/mp4"></video><div class="set">The other player has 220 ping. Quarter speed.</div></div><div class="grid">
 <div class="cell"><div class="lbl cur">Master IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot appears out in front of the gun and flies on with the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="animation:ig-pop 6s linear infinite"></div><div class="dot a" style="animation:ig-pop 6s linear infinite"></div></div>
-<div class="st"><div>It appears out in front of the gun.</div></div>
-<div class="leg"><div><i class="r"></i>Where the server has it</div><div><i class="d"></i>Where your game draws it</div><div><i class="m"></i>The gun</div></div>
-</div>
-<p>The server flies a new projectile ahead by half the ping of the shooter. At 200 ping a flak chunk appeared about 260 units in front of the gun. It could hit you before you saw it.</p>
+<p>The server starts a projectile further along its path to make up for the ping of the shooter. At 200 ping a flak chunk appeared more than seven player widths in front of the gun. It could hit you before you saw it.</p>
 </div>
 <div class="cell"><div class="lbl new">Next Netcode IG+</div>
-<div style="display:flex;flex-direction:column;gap:10px">
-<div class="trk" role="img" aria-label="The dot leaves the gun, moves faster and joins the ring"><div class="ln"></div><div class="mk" style="left:0"></div><div class="ring a" style="animation:ig-pop 6s linear infinite"></div><div class="dot new a" style="animation:ig-glide 6s linear infinite"></div></div>
-<div class="st"><div>It leaves the gun and catches up.</div></div>
-<div class="leg"><div><i class="r"></i>Where the server has it</div><div><i class="d new"></i>Where your game draws it</div><div><i class="m"></i>The gun</div></div>
-</div>
 <p>Your game draws it at the gun and then moves it onto its real spot. This covers rockets, grenades, flak, ripper and bio. Hits still count where the server has it.</p>
 </div>
 </div>
@@ -478,44 +523,48 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </div>
 
 <section style="display:flex;flex-direction:column;gap:16px">
+<h3>Smaller changes you can see</h3>
+<div class="card"><div class="minis"><div class="cell t mini"><h2>Crouching protects you up close</h2><div class="pair"><div><div class="lbl cur">Master</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="The rocket hits a crouched player as if they were standing"><path d="M0 70 H160" stroke="#3a3a37" stroke-width="1.5"/><g fill="#8e8d87"><rect x="9.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="14.0" cy="43.0" r="5.0"/></g><rect x="17.0" y="47.5" width="13.0" height="3.0" rx="1" fill="#8e8d87"/><g fill="#f0eee8"><rect x="71.0" y="62.0" width="10.0" height="8.0" rx="4.0"/><circle cx="76.0" cy="56.0" r="5.0"/></g><g fill="none" stroke="#8e8d87" stroke-width="1.2" stroke-dasharray="3 2.5"><rect x="69.8" y="43.8" width="12.5" height="26.2" rx="5.0"/><circle cx="76.0" cy="36.2" r="6.2"/></g><rect class="a" style="animation:m-r1 5s linear infinite" x="30" y="45" width="9" height="4" rx="2" fill="#f0eee8"/><circle class="a" style="transform-origin:66px 47px;animation:m-b1 5s linear infinite" cx="66" cy="47" r="13" fill="none" stroke="#f0eee8" stroke-width="2"/></svg><div class="cap2">Hits the space above you</div></div><div><div class="lbl new">Next</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="The rocket flies over the crouched player"><path d="M0 70 H160" stroke="#3a3a37" stroke-width="1.5"/><g fill="#8e8d87"><rect x="9.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="14.0" cy="43.0" r="5.0"/></g><rect x="17.0" y="47.5" width="13.0" height="3.0" rx="1" fill="#8e8d87"/><g fill="#edc54a"><rect x="71.0" y="62.0" width="10.0" height="8.0" rx="4.0"/><circle cx="76.0" cy="56.0" r="5.0"/></g><rect class="a" style="animation:m-r2 5s linear infinite" x="30" y="45" width="9" height="4" rx="2" fill="#edc54a"/></svg><div class="cap2">Goes over you</div></div></div><p>This covers rockets, grenades, flak, bio and pulse balls.</p></div><div class="cell t mini"><h2>No invisible bodies</h2><video autoplay muted loop playsinline controls preload="metadata" aria-label="The shot explodes in the air on Master and flies on in Next."><source media="(max-width:640px)" src="../clips/vs-body-s.mp4" type="video/mp4"><source src="../clips/vs-body.mp4" type="video/mp4"></video><div class="set">150 ping.</div><p>A player fragged at point-blank range could leave a body nobody sees. It blocked players and shots. The shock beam on Master hits one here.</p></div><div class="cell t mini"><h2>When a shot pushes you hard</h2><div class="pair"><div><div class="lbl cur">Master</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="Everything in your view jumps to the side"><rect x="1" y="25" width="158" height="54" rx="6" fill="#0d0d0c" stroke="#3a3a37"/><path d="M1 62 H159" stroke="#3a3a37"/><path d="M112 34 V72" stroke="#3a3a37" stroke-width="12"/><path d="M50 34 V72" stroke="#3a3a37" stroke-width="12"/><path class="a" style="animation:m-p1 5s linear infinite" d="M112 34 V72" stroke="#f0eee8" stroke-width="12"/><path d="M80 48 V56 M76 52 H84" stroke="#8e8d87" stroke-width="1.5"/></svg><div class="cap2">Your view snaps</div></div><div><div class="lbl new">Next</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="Everything in your view slides to the side"><rect x="1" y="25" width="158" height="54" rx="6" fill="#0d0d0c" stroke="#3a3a37"/><path d="M1 62 H159" stroke="#3a3a37"/><path d="M112 34 V72" stroke="#3a3a37" stroke-width="12"/><path d="M50 34 V72" stroke="#3a3a37" stroke-width="12"/><path class="a" style="animation:m-p2 5s linear infinite" d="M112 34 V72" stroke="#edc54a" stroke-width="12"/><path d="M80 48 V56 M76 52 H84" stroke="#8e8d87" stroke-width="1.5"/></svg><div class="cap2">Your view glides</div></div></div><p>This is your own view when somebody else's shot moves you.</p></div><div class="cell t mini"><h2>Pulse beam at a ledge</h2><video autoplay muted loop playsinline controls preload="metadata" aria-label="The beam ends in the floor on Master and reaches the hit on Next."><source media="(max-width:640px)" src="../clips/vs-pulse-s.mp4" type="video/mp4"><source src="../clips/vs-pulse.mp4" type="video/mp4"></video><div class="set">150 ping.</div><p>You aim just past the edge. The beam on Master stops in the floor before it gets to the spot you hit.</p></div><div class="cell t mini"><h2>Flak slug chunks</h2><div class="pair"><div><div class="lbl cur">Master</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="The chunks appear away from the blast"><path d="M0 70 H160" stroke="#3a3a37" stroke-width="1.5"/><g fill="#8e8d87"><rect x="9.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="14.0" cy="43.0" r="5.0"/></g><rect x="17.0" y="52.5" width="13.0" height="3.0" rx="1" fill="#8e8d87"/><circle class="a" style="animation:m-sl 5s linear infinite" cx="32" cy="54" r="4" fill="#f0eee8"/><circle class="a" style="transform-origin:90px 66px;animation:m-b3 5s linear infinite" cx="90" cy="66" r="13" fill="none" stroke="#f0eee8" stroke-width="2"/><rect class="a" style="--a:-24.4px;--b:-8.9px;--c:-37.6px;--d:-13.7px;animation:m-f1 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#f0eee8"/><rect class="a" style="--a:-14.9px;--b:-21.3px;--c:-22.9px;--d:-32.8px;animation:m-f1 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#f0eee8"/><rect class="a" style="--a:0.0px;--b:-26.0px;--c:0.0px;--d:-40.0px;animation:m-f1 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#f0eee8"/><rect class="a" style="--a:14.9px;--b:-21.3px;--c:22.9px;--d:-32.8px;animation:m-f1 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#f0eee8"/><rect class="a" style="--a:24.4px;--b:-8.9px;--c:37.6px;--d:-13.7px;animation:m-f1 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#f0eee8"/></svg><div class="cap2">Start away from the blast</div></div><div><div class="lbl new">Next</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="The chunks spread from the blast"><path d="M0 70 H160" stroke="#3a3a37" stroke-width="1.5"/><g fill="#8e8d87"><rect x="9.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="14.0" cy="43.0" r="5.0"/></g><rect x="17.0" y="52.5" width="13.0" height="3.0" rx="1" fill="#8e8d87"/><circle class="a" style="animation:m-sl 5s linear infinite" cx="32" cy="54" r="4" fill="#edc54a"/><circle class="a" style="transform-origin:90px 66px;animation:m-b3 5s linear infinite" cx="90" cy="66" r="13" fill="none" stroke="#edc54a" stroke-width="2"/><rect class="a" style="--a:-0.0px;--b:-0.0px;--c:-37.6px;--d:-13.7px;animation:m-f2 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#edc54a"/><rect class="a" style="--a:-0.0px;--b:-0.0px;--c:-22.9px;--d:-32.8px;animation:m-f2 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#edc54a"/><rect class="a" style="--a:0.0px;--b:-0.0px;--c:0.0px;--d:-40.0px;animation:m-f2 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#edc54a"/><rect class="a" style="--a:0.0px;--b:-0.0px;--c:22.9px;--d:-32.8px;animation:m-f2 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#edc54a"/><rect class="a" style="--a:0.0px;--b:-0.0px;--c:37.6px;--d:-13.7px;animation:m-f2 5s linear infinite" x="87" y="63" width="6" height="4" rx="1" fill="#edc54a"/></svg><div class="cap2">Start at the blast</div></div></div><p>Next matches the base game here.</p></div><div class="cell t mini"><h2>Green and gold players</h2><picture><source media="(max-width:640px)" srcset="../clips/vs-colors-s.jpg" width="640" height="844"><img src="../clips/vs-colors.jpg" width="1284" height="420" alt="A teammate and an enemy: red and blue on Master, green and gold on Next" style="width:100%;height:auto;display:block;border:1px solid #2a2a28;border-radius:10px"></picture><p>Two client settings: <span style="white-space:nowrap">Color - Friendlies</span> and <span style="white-space:nowrap">Color - Enemies</span>. Each can be red, blue, green or gold.</p></div></div></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:16px">
+<h3>Settings you can see</h3>
+<p>Next Netcode shown with each setting off and on.</p>
+<div class="card"><div class="minis"><div class="cell t mini"><h2>Reduced head hitbox</h2><video autoplay muted loop playsinline controls preload="metadata" aria-label="The full hitbox is one tall cylinder. The reduced one has a body and a small head."><source media="(max-width:640px)" src="../clips/vs-head-s.mp4" type="video/mp4"><source src="../clips/vs-head.mp4" type="video/mp4"></video><div class="set">Drawn by the game. Real speed.</div><p><b>Weapon setting</b> for the sniper rifle, shock beam and enforcer. Off by default. A shot that passes beside the head misses.</p></div><div class="cell t mini"><h2>Crouching with the reduced head hitbox</h2><video autoplay muted loop playsinline controls preload="metadata" aria-label="The head hitbox is gone while the player crouches and returns when they stand up."><source media="(max-width:640px)" src="../clips/vs-crouch-s.mp4" type="video/mp4"><source src="../clips/vs-crouch.mp4" type="video/mp4"></video><div class="set">Drawn by the game. Real speed.</div><p>The head hitbox is gone in a full crouch and returns when the player stands up.</p></div><div class="cell t mini"><h2>Animation Adaptive Head Hitbox</h2><video autoplay muted loop playsinline controls preload="metadata" aria-label="The head hitbox stays in the middle when off and follows the head when on."><source media="(max-width:640px)" src="../clips/vs-adaptive-s.mp4" type="video/mp4"><source src="../clips/vs-adaptive.mp4" type="video/mp4"></video><div class="set">Drawn by the game. Real speed.</div><p><b>Weapon setting.</b> Off by default. The reduced head hitbox follows the head you see.</p></div><div class="cell t mini"><h2>Enhanced Splash</h2><div class="set"><b>Weapon setting.</b> On for rockets. Off for the other weapons.</div><div class="pair"><div><div class="lbl cur">Off</div><svg class="sc" viewBox="0 20 160 60" role="img" aria-label="A rocket lands next to a wall and the player behind it takes nothing"><path d="M0 70 H160" stroke="#3a3a37" stroke-width="1.5"/><g fill="#8e8d87"><rect x="9.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="14.0" cy="43.0" r="5.0"/></g><rect x="17.0" y="47.5" width="13.0" height="3.0" rx="1" fill="#8e8d87"/><rect x="94" y="38" width="7" height="32" fill="#55544f"/><g fill="#f0eee8"><rect x="111.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="116.0" cy="43.0" r="5.0"/></g><rect class="a" style="animation:o-rk 5s linear infinite" x="30" y="47" width="9" height="4" rx="2" fill="#f0eee8"/><path class="a" style="transform-origin:87px 69px;animation:o-bl 5s linear infinite" d="M45 69 A42 42 0 0 1 129 69" fill="none" stroke="#f0eee8" stroke-width="2"/></svg><div class="cap2">The wall stops it</div></div><div><div class="lbl new">On</div><svg class="sc" viewBox="0 20 160 60" role="img" aria-label="A rocket lands next to a wall and also hurts the player behind it"><path d="M0 70 H160" stroke="#3a3a37" stroke-width="1.5"/><g fill="#8e8d87"><rect x="9.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="14.0" cy="43.0" r="5.0"/></g><rect x="17.0" y="47.5" width="13.0" height="3.0" rx="1" fill="#8e8d87"/><rect x="94" y="38" width="7" height="32" fill="#55544f"/><g fill="#edc54a"><rect x="111.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="116.0" cy="43.0" r="5.0"/></g><rect class="a" style="animation:o-rk 5s linear infinite" x="30" y="47" width="9" height="4" rx="2" fill="#edc54a"/><path class="a" style="transform-origin:87px 69px;animation:o-bl 5s linear infinite" d="M45 69 A42 42 0 0 1 129 69" fill="none" stroke="#edc54a" stroke-width="2"/><path class="a" style="animation:o-dm 5s linear infinite" d="M127 41 H137 M132 36 V46" stroke="#edc54a" stroke-width="2.5" transform="rotate(45 132 41)"/></svg><div class="cap2">You still take damage</div></div></div><p>The blast can reach you around a corner with less damage. A rocket at a player's feet hurts a little more.</p></div><div class="cell t mini"><h2>All-Weapon Trades</h2><div class="set"><b>Server setting.</b> Off by default.</div><div class="pair"><div><div class="lbl cur">Off</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="You die first and your shot disappears"><path d="M0 70 H160" stroke="#3a3a37" stroke-width="1.5"/><g fill="#8e8d87"><rect x="9.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="14.0" cy="43.0" r="5.0"/></g><rect x="17.0" y="52.5" width="13.0" height="3.0" rx="1" fill="#8e8d87"/><g class="a" style="animation:o-dead 5s linear infinite"><g fill="#f0eee8"><rect x="141.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="146.0" cy="43.0" r="5.0"/></g></g><rect x="130" y="52.5" width="13" height="3" rx="1" fill="#8e8d87"/><rect class="a" style="animation:o-t1 5s linear infinite" x="31" y="49" width="10" height="3" rx="1.5" fill="#8e8d87"/><rect class="a" style="animation:o-t2 5s linear infinite" x="119" y="57" width="10" height="3" rx="1.5" fill="#f0eee8"/></svg><div class="cap2">Your shot disappears</div></div><div><div class="lbl new">On</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="Your shot still counts and you both die"><path d="M0 70 H160" stroke="#3a3a37" stroke-width="1.5"/><g class="a" style="animation:o-dead2 5s linear infinite"><g fill="#8e8d87"><rect x="9.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="14.0" cy="43.0" r="5.0"/></g></g><rect x="17.0" y="52.5" width="13.0" height="3.0" rx="1" fill="#8e8d87"/><g class="a" style="animation:o-dead 5s linear infinite"><g fill="#edc54a"><rect x="141.0" y="49.0" width="10.0" height="21.0" rx="4.0"/><circle cx="146.0" cy="43.0" r="5.0"/></g></g><rect x="130" y="52.5" width="13" height="3" rx="1" fill="#8e8d87"/><rect class="a" style="animation:o-t1 5s linear infinite" x="31" y="49" width="10" height="3" rx="1.5" fill="#8e8d87"/><rect class="a" style="animation:o-t3 5s linear infinite" x="119" y="57" width="10" height="3" rx="1.5" fill="#edc54a"/></svg><div class="cap2">You both get the frag</div></div></div><p>You are on the right. You fired first but the other shot reached the server first. This decides if yours still counts.</p></div><div class="cell t mini"><h2>Fire Time Order</h2><div class="set"><b>Server setting.</b> Off by default. For the sniper rifle.</div><div class="pair"><div><div class="lbl cur">Off</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="The other shot arrived first and wins"><path d="M20 40 H140 M44 62 H140" stroke="#3a3a37" stroke-width="1.5"/><path d="M130 28 V74" stroke="#55544f" stroke-width="2"/><path d="M20 35 V45 M44 57 V67" stroke="#8e8d87" stroke-width="2"/><circle class="a" style="animation:o-f1 5s linear infinite" cx="20" cy="40" r="5" fill="#f0eee8"/><circle class="a" style="animation:o-f2 5s linear infinite" cx="44" cy="62" r="5" fill="#8e8d87"/><circle class="a" style="transform-origin:124px 62px;animation:o-win 5s linear infinite" cx="124" cy="62" r="13" fill="none" stroke="#8e8d87" stroke-width="2"/></svg><div class="cap2">The other player wins</div></div><div><div class="lbl new">On</div><svg class="sc" viewBox="0 24 160 56" role="img" aria-label="Your shot was fired first and wins"><path d="M20 40 H140 M44 62 H140" stroke="#3a3a37" stroke-width="1.5"/><path d="M130 28 V74" stroke="#55544f" stroke-width="2"/><path d="M20 35 V45 M44 57 V67" stroke="#8e8d87" stroke-width="2"/><circle class="a" style="animation:o-f1 5s linear infinite" cx="20" cy="40" r="5" fill="#edc54a"/><circle class="a" style="animation:o-f2 5s linear infinite" cx="44" cy="62" r="5" fill="#8e8d87"/><circle class="a" style="transform-origin:124px 40px;animation:o-win 5s linear infinite" cx="124" cy="40" r="13" fill="none" stroke="#edc54a" stroke-width="2"/></svg><div class="cap2">You win</div></div></div><p>You are the top line. You click first but the other shot reaches the server a moment sooner.</p></div></div></div>
+</section>
+
+<section style="display:flex;flex-direction:column;gap:16px">
 <h3>Also in Next Netcode</h3>
 <p>Always on unless a line names a setting.</p>
 <div class="card">
-<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Hits and hitboxes</span><i>7</i></summary><ul>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Hits and hitboxes</span><i>4</i></summary><ul>
 <li>Shots from the sniper rifle leave where your crosshair was on your screen on the exact frame you clicked.</li>
 <li>A sniper shot right after you run into a player counts as your screen shows it. Before, the server fired it from its own spot for you.</li>
-<li>Crouching protects you from point-blank flak, rockets, grenades, bio and pulse balls.</li>
 <li>Ripper blades no longer headshot crouched players at very close range.</li>
-<li>A player fragged at point-blank range no longer leaves an invisible body that blocks players and shots.</li>
 <li>Reduce EyeHeight In Air: your sniper shots leave from your lowered view.</li>
-<li>Animation Adaptive Head Hitbox (Weapon Settings): the head hitbox follows the head you see on every frame.</li>
 </ul></details>
 <details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Hitboxes with the reduced head hitbox on</span><i>3</i></summary><ul>
 <li>Crouching protects your head from shots fired from above as it does on LAN.</li>
 <li>A player walking up stairs keeps their full head hitbox.</li>
 <li>Standing up from a crouch gives your full hitbox back in 0.1 seconds instead of about 0.3.</li>
 </ul></details>
-<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Pulse gun</span><i>5</i></summary><ul>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Pulse gun</span><i>4</i></summary><ul>
 <li>The beam hit sound plays about twice as often. Damage and push are the same.</li>
-<li>The beam no longer looks like it goes through floors and ledges.</li>
 <li>A strafing player can no longer take damage in two places from one beam.</li>
 <li>Pulse and shock beams fired from behind cover show for other players.</li>
 <li>A shield belt glows when a player is only partly in view.</li>
 </ul></details>
-<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Splash and projectiles</span><i>4</i></summary><ul>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Splash and projectiles</span><i>3</i></summary><ul>
 <li>With Enhanced Splash Rockets on, a rocket jump costs the same health as in the base game. Before, it cost more.</li>
-<li>Flak slug blast chunks start at the blast as in the base game.</li>
 <li>Your own flak slug, bio gel and charged glob fly the same arc on your screen as on the server.</li>
 <li>A rocket no longer explodes in the air where a shock ball was a moment earlier.</li>
 </ul></details>
-<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Weapons</span><i>4</i></summary><ul>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Weapons</span><i>3</i></summary><ul>
 <li>The Impact Hammer no longer goes off when you hold fire through a switch to it and let go.</li>
 <li>You can't pick up your own thrown weapon until it has landed and 1.5 seconds have passed. Other players can grab it at any time.</li>
 <li>A thrown weapon no longer gets lost in a wall.</li>
-<li>Fire Time Order (server setting, off by default): two sniper shots in the same server tick run in the order the players fired.</li>
 </ul></details>
-<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Movement</span><i>8</i></summary><ul>
-<li>A hard push from a shot moves your view to your new spot over 0.1 seconds. Before, it snapped there.</li>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Movement</span><i>7</i></summary><ul>
 <li>Push-Safe Aim (server setting, on by default): a shot right after you get pushed leaves from where your screen had you.</li>
 <li>Camera-Only Correction Smoothing (client setting, off by default): when the server corrects you only your camera eases.</li>
 <li>Getting on a lift that is coming down no longer slides you along its edge.</li>
@@ -540,8 +589,7 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 <li>The menu grays out settings a server forces while you play. They no longer stay in your settings after you leave.</li>
 <li>The menu grays out a box that another setting decides and names that setting.</li>
 </ul></details>
-<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Skins and colors</span><i>3</i></summary><ul>
-<li>Color - Friendlies and Color - Enemies: teammates and enemies can be green or gold as well as red and blue.</li>
+<details><summary><svg viewBox="0 0 14 14"><path d="M5 3 L9 7 L5 11"/></svg><span>Skins</span><i>2</i></summary><ul>
 <li>Corpses and players who feign death wear the forced skin.</li>
 <li>Forced models always apply to a player who joins.</li>
 </ul></details>
@@ -571,7 +619,8 @@ code{font:13px "Geist Mono",ui-monospace,Menlo,monospace;color:#f0eee8;backgroun
 </div>
 </section>
 
-<p class="note">The notes for each test build are on <a href="https://github.com/rxut/InstaGibPlus/releases">GitHub</a>.</p>
+<p class="note">The notes for each test version are on <a href="https://github.com/rxut/InstaGibPlus/releases">GitHub</a>.</p>
 </div>
+<script>const still=matchMedia('(prefers-reduced-motion: reduce)').matches;const seen=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!still)e.target.play().catch(()=>{});else e.target.pause()}));document.querySelectorAll('video').forEach(v=>seen.observe(v))</script>
 </body>
 </html>
